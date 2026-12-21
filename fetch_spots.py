@@ -20,6 +20,8 @@ OVERPASS_URLS = [
 ]
 ATTEMPTS_PER_SERVER = 2
 OUTPUT = Path(__file__).parent / "data" / "spots.csv"
+HEBREW_FIXES = Path(__file__).parent / "data" / "hebrew_names.csv"
+HEBREW_LETTER = "[\u0590-\u05FF]"
 
 # Overpass query: every named spring, viewpoint and picnic site inside Israel.
 # "out tags center" returns each place's tags plus one point (the centre for areas).
@@ -91,11 +93,28 @@ def to_row(element: dict) -> dict:
     }
 
 
+def apply_hebrew_fixes(spots: pd.DataFrame) -> pd.DataFrame:
+    """Hebrew for the few spots that OpenStreetMap names or describes in another language.
+
+    data/hebrew_names.csv holds translations by osm_id: an empty cell keeps the original,
+    and "-" removes it (a name of "-" means the spot has no real name). Spots still
+    without a Hebrew name after that are dropped: the app speaks Hebrew.
+    """
+    fixes = pd.read_csv(HEBREW_FIXES, dtype=str).set_index("osm_id")
+    spots = spots.set_index("osm_id")
+    for column in ["name", "description"]:
+        new = fixes[column].dropna().reindex(spots.index).dropna()
+        spots.loc[new.index, column] = new.replace("-", None)
+    spots = spots.reset_index()
+    return spots[spots["name"].fillna("").str.contains(HEBREW_LETTER)]
+
+
 def build_table(elements: list[dict]) -> pd.DataFrame:
     spots = pd.DataFrame([to_row(e) for e in elements])
     # Drop rows with no location, and repeat entries for the same place.
     spots = spots.dropna(subset=["lat", "lon"])
     spots = spots.drop_duplicates(subset=["osm_id"])
+    spots = apply_hebrew_fixes(spots)
     spots["lat"] = spots["lat"].round(6)
     spots["lon"] = spots["lon"].round(6)
     return spots.sort_values(["kind", "name"]).reset_index(drop=True)
