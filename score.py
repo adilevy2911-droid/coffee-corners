@@ -32,27 +32,47 @@ def season_of(when: datetime) -> str:
     return "transition"
 
 
+def bonus_checks(
+    season: str, hour: int, temp_c: float, wind_kmh: float, cloud_cover_pct: float, shaded: bool
+) -> list[tuple[str, float, bool]]:
+    """The season's bonus checks: (letter, points, passed) for each.
+
+    The letter names the check, so the website can explain a score:
+      summer:     D shade, B breeze (10-30 km/h), O outside the hot hours (before 11, from 16)
+      winter:     S sun (cloud under 50%, not shaded), C calm (wind under 15), W warm hours (11-15)
+      transition: T mild (15-26 C), L light wind (under 20)
+    """
+    if season == "summer":
+        # Escape the heat: shade, a cooling breeze, and the hours outside midday.
+        return [
+            ("D", 1, shaded),
+            ("B", 1, 10 <= wind_kmh <= 30),
+            ("O", 1, hour < 11 or hour >= 16),
+        ]
+    if season == "winter":
+        # Catch the warmth: sun on you, little wind, and the warmest hours.
+        return [
+            ("S", 1, cloud_cover_pct < 50 and not shaded),
+            ("C", 1, wind_kmh < 15),
+            ("W", 1, 11 <= hour < 15),
+        ]
+    # Spring and autumn: mild temperature and a calm day are enough.
+    return [("T", 1.5, 15 <= temp_c <= 26), ("L", 1.5, wind_kmh < 20)]
+
+
 def seasonal_bonus(
     season: str, hour: int, temp_c: float, wind_kmh: float, cloud_cover_pct: float, shaded: bool
 ) -> float:
     """Up to 3 points for what makes coffee outside pleasant in this season."""
-    if season == "summer":
-        # Escape the heat: shade, a cooling breeze, and the hours outside midday.
-        return (
-            (1 if shaded else 0)
-            + (1 if 10 <= wind_kmh <= 30 else 0)
-            + (1 if hour < 11 or hour >= 16 else 0)
-        )
-    if season == "winter":
-        # Catch the warmth: sun on you, little wind, and the warmest hours.
-        sunny = cloud_cover_pct < 50 and not shaded
-        return (
-            (1 if sunny else 0)
-            + (1 if wind_kmh < 15 else 0)
-            + (1 if 11 <= hour < 15 else 0)
-        )
-    # Spring and autumn: mild temperature and a calm day are enough.
-    return (1.5 if 15 <= temp_c <= 26 else 0) + (1.5 if wind_kmh < 20 else 0)
+    checks = bonus_checks(season, hour, temp_c, wind_kmh, cloud_cover_pct, shaded)
+    return sum(points for _, points, passed in checks if passed)
+
+
+def score_reasons(when: datetime, temp_c: float, wind_kmh: float, cloud_cover_pct: float, shaded: bool) -> str:
+    """The bonus checks as a short code: upper case passed, lower case missed. "SCw" in
+    winter means sunny and calm, but outside the warm hours."""
+    checks = bonus_checks(season_of(when), when.hour, temp_c, wind_kmh, cloud_cover_pct, shaded)
+    return "".join(letter if passed else letter.lower() for letter, _, passed in checks)
 
 
 def dryness(rain_chance_pct: float) -> float:
@@ -111,4 +131,5 @@ if __name__ == "__main__":
     ]
     for name, when, temp, wind, rain, cloud, shaded in samples:
         score = coffee_score(when, temp, wind, rain, cloud, shaded)
-        print(f"{name:<40} {season_of(when):<10} ->  {score}")
+        reasons = score_reasons(when, temp, wind, cloud, shaded)
+        print(f"{name:<40} {season_of(when):<10} ->  {score:<5} {reasons}")

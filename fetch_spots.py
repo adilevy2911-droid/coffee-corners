@@ -17,21 +17,30 @@ OVERPASS_URLS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 ]
 ATTEMPTS_PER_SERVER = 2
 OUTPUT = Path(__file__).parent / "data" / "spots.csv"
 HEBREW_FIXES = Path(__file__).parent / "data" / "hebrew_names.csv"
 HEBREW_LETTER = "[\u0590-\u05FF]"
 
-# Overpass query: every named spring, viewpoint and picnic site inside Israel.
+# Overpass query: every named spring, viewpoint and picnic site in Israel and in Judea and
+# Samaria. OpenStreetMap's "IL" area leaves Judea and Samaria out; they sit in its "PS" area,
+# together with Gaza, which build_table drops.
 # "out tags center" returns each place's tags plus one point (the centre for areas).
-QUERY = """
-[out:json][timeout:90];
+# In the PS area only a box east of 34.85 E is taken: all of Judea and Samaria, none of Gaza.
+JUDEA_SAMARIA_BOX = "31.30,34.85,32.60,35.60"  # south, west, north, east
+QUERY = f"""
+[out:json][timeout:120];
 area["ISO3166-1"="IL"][admin_level=2]->.il;
+area["ISO3166-1"="PS"]->.ps;
 (
   nwr["natural"="spring"]["name"](area.il);
   nwr["tourism"="viewpoint"]["name"](area.il);
   nwr["tourism"="picnic_site"]["name"](area.il);
+  nwr["natural"="spring"]["name"](area.ps)({JUDEA_SAMARIA_BOX});
+  nwr["tourism"="viewpoint"]["name"](area.ps)({JUDEA_SAMARIA_BOX});
+  nwr["tourism"="picnic_site"]["name"](area.ps)({JUDEA_SAMARIA_BOX});
 );
 out tags center;
 """
@@ -50,9 +59,13 @@ def fetch_elements() -> list[dict]:
                     timeout=150,
                 )
                 response.raise_for_status()
-                print(f"Fetched from {url}")
-                return response.json()["elements"]
-            except requests.RequestException as error:
+                # A busy or broken server can answer "200 OK" with an error page or no elements.
+                answer = response.json()
+                if not answer.get("elements"):
+                    raise ValueError(answer.get("remark", "no elements"))
+                print(f"Fetched {len(answer['elements'])} elements from {url}")
+                return answer["elements"]
+            except (requests.RequestException, ValueError) as error:
                 print(f"{url} attempt {attempt} failed: {type(error).__name__}")
                 errors.append(error)
                 time.sleep(5 * attempt)
