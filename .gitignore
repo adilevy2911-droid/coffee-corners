@@ -2,6 +2,8 @@
 .venv/
 __pycache__/
 
-# Forecasts change every day and are rebuilt on every run: never commit them.
+# The database holds forecasts that change every run: never commit it.
+data/coffee.db
+# Older CSV outputs of the forecast step, from before the database.
 data/forecast_scores.csv
 data/daily_ranking.csv
