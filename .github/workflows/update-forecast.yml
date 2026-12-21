@@ -1,0 +1,93 @@
+# Refresh the coffee forecast and publish it to GitHub Pages.
+#
+# Runs four times a day. No data is committed back to the repository: every run builds a
+# fresh database from scratch (the app keeps no history), exports small JSON files into
+# site/data/, and deploys site/ to GitHub Pages. The only commit it ever makes is an empty
+# one after 50 quiet days (see the keepalive job).
+
+name: Update forecast
+
+on:
+  schedule:
+    # GitHub cron runs on UTC. 04, 07, 10, 13 UTC is 06:00, 09:00, 12:00, 15:00 in Israel in
+    # winter (an hour later in summer). Scheduled runs can start a few minutes late.
+    - cron: "0 4,7,10,13 * * *"
+  # A "Run workflow" button on the Actions tab, for running it by hand.
+  workflow_dispatch:
+  # Also publish right after a change is merged into main.
+  push:
+    branches: [main]
+
+# What the run may do: read the code, and publish to Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never two deployments at once; a newer run waits for the one in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Download forecast, score and save to the database
+        run: python pipeline.py
+
+      - name: Export JSON for the website
+        run: python export.py
+
+      - name: Package the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  # GitHub turns off scheduled runs in a public repository after 60 days with no commits.
+  # Runs themselves do not count, so when the last commit is over 50 days old this job adds
+  # an empty commit: no files, no data, only a line in the history. Scheduled runs only.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Add an empty commit if the repository has been quiet for 50 days
+        run: |
+          last_commit=$(git log -1 --format=%ct)
+          days_quiet=$(( ( $(date +%s) - last_commit ) / 86400 ))
+          echo "Last commit was $days_quiet days ago"
+          if [ "$days_quiet" -ge 50 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898319+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "Keep the scheduled forecast update running"
+            git push
+          fi
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
