@@ -3,36 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>פינת קפה</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.6; }
-    small { color: #666; }
-  </style>
+  <title>פינת קפה · איפה הכי נעים לקפה בטבע</title>
+  <meta name="description" content="מפה של מעיינות, תצפיות וחניוני פיקניק בישראל, עם ציון קפה לפי תחזית מזג האוויר.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Placeholder until the map (stage 7). It shows that the automatic update works. -->
-  <h1>פינת קפה</h1>
-  <p>המפה בבנייה. בינתיים, הנתונים מתעדכנים אוטומטית ארבע פעמים ביום.</p>
-  <p id="status">טוען...</p>
-  <p>
-    קובצי הנתונים:
-    <a href="data/spots.geojson">פינות</a> ·
-    <a href="data/ranking.json">דירוג יומי</a> ·
-    <a href="data/hourly.json">תחזית לפי שעה</a>
-  </p>
-  <p><small>נתוני מפה © OpenStreetMap contributors (ODbL). נתוני מזג אוויר: Open-Meteo.com (CC BY 4.0).</small></p>
-  <script>
-    fetch("data/ranking.json")
-      .then((response) => response.json())
-      .then((ranking) => {
-        const days = Object.keys(ranking.days);
-        document.getElementById("status").textContent =
-          `עודכן לאחרונה: ${ranking.generated_at} (שעון ישראל). תחזית ל-${days.length} ימים, ` +
-          `${ranking.days[days[0]].length} פינות.`;
-      })
-      .catch(() => {
-        document.getElementById("status").textContent = "הנתונים עוד לא זמינים.";
-      });
-  </script>
+  <header class="top">
+    <div class="brand">
+      <h1>פינת קפה</h1>
+      <p>איפה הכי נעים להכין קפה בטבע, לפי התחזית</p>
+    </div>
+    <nav class="days" id="days" aria-label="בחירת יום"></nav>
+  </header>
+
+  <main class="layout">
+    <aside class="panel" aria-label="הפינות הכי טובות">
+      <div class="filters">
+        <label>
+          <span>איפה</span>
+          <select id="region">
+            <option value="all">כל הארץ</option>
+            <option value="near">קרוב אליי</option>
+            <!-- The regions are added from the data, north to south. -->
+          </select>
+        </label>
+        <div class="kinds" id="kinds" role="group" aria-label="סוג פינה">
+          <button type="button" data-kind="spring" aria-pressed="true">מעיינות</button>
+          <button type="button" data-kind="viewpoint" aria-pressed="true">תצפיות</button>
+          <button type="button" data-kind="picnic_site" aria-pressed="true">חניונים</button>
+        </div>
+      </div>
+
+      <h2 id="list-title">הכי טובות</h2>
+      <p class="note" id="list-note"></p>
+      <ol class="list" id="list"></ol>
+
+      <div class="legend" aria-label="מקרא צבעים">
+        <span><i style="background: var(--s10)"></i>10</span>
+        <span><i style="background: var(--s9)"></i>9</span>
+        <span><i style="background: var(--s8)"></i>8</span>
+        <span><i style="background: var(--s6)"></i>6–7</span>
+        <span><i style="background: var(--s0)"></i>פחות</span>
+      </div>
+
+      <footer class="credits">
+        <p id="updated"></p>
+        <p>
+          הציון מ-0 עד 10 מחושב מתחזית לפי שעה: טמפרטורה, רוח, סיכוי לגשם ועננות, ביחס לעונה.
+          כל הפינות מחושבות כלא מוצלות.
+        </p>
+        <p>
+          נתוני מפה © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).
+          מזג אוויר: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0).
+          תמונות: ויקישיתוף, בקרדיט בכל כרטיס.
+          <a href="https://github.com/adilevy2911-droid/coffee-corners">הקוד ב-GitHub</a>.
+        </p>
+      </footer>
+    </aside>
+
+    <div id="map" role="region" aria-label="מפת הפינות"></div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
 </body>
 </html>

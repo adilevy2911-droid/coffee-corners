@@ -161,9 +161,12 @@ node/13585749594,picnic_site,שוויצריה הקטנה,32.745898,35.025683,,,
 node/11011869863,picnic_site,שולחן לבעלי מוגבלות בלבד,32.637148,35.110876,,,
 node/3493661851,picnic_site,שיירת יחיעם,33.009044,35.147911,,,
 node/685075017,picnic_site,שרך,33.065481,35.245859,,,
+node/14160333635,spring,אל-עין א-שמייה,31.96707,35.296904,,,
+node/14324074464,spring,ביר אל-ואדי,32.300853,35.276532,,,
 node/13340553129,spring,בית המכשפה,32.604512,35.106836,,https://upload.wikimedia.org/wikipedia/commons/9/99/Mapeak_בית_המכשפה.jpeg,
 node/10898631306,spring,בריכה,31.778846,35.139468,עדכון מקיץ 2026 - הבריכה הרוסה! זולה עם בריכה,https://upload.wikimedia.org/wikipedia/commons/5/59/IHM_בריכה_2.jpeg,
 node/13914084401,spring,בריכה,31.714381,34.975338,,https://upload.wikimedia.org/wikipedia/commons/3/3d/IHM_בריכה_3.jpeg,
+node/14346052001,spring,בריכות בניהו,32.193186,35.211234,שתי בריכות מלאכותיות לזכרו של בניהו מלט. אחת עמוקה ואחת רדודה.,,
 node/13064954601,spring,בריכות מפגש הנחלים,32.83543,35.71398,מקום מדהים עם מים וצל,https://upload.wikimedia.org/wikipedia/commons/9/98/IHM_נחל_סמך.jpeg,
 node/6389340287,spring,בריכות נווית,31.139789,35.376728,,,
 node/8889531919,spring,בריכות נחל מירון,32.980005,35.44468,"כמה בריכות של מים שנשאבים בידי מקורות מעין מירון ומוזרמים בצינור לכאן. 
@@ -179,6 +182,7 @@ node/7346054785,spring,בריכת מעיין התאנה,32.781499,34.985755,,htt
 node/14078392301,spring,בריכת נחל בצת,33.076331,35.223842,בריכה בעומק חזה שמוזנת מעודפי שאיבה,https://upload.wikimedia.org/wikipedia/commons/b/bc/בריכת_נחל_בצת.png,
 node/4470194453,spring,בריכת נחל עיט,32.952813,35.740647,,https://upload.wikimedia.org/wikipedia/commons/6/66/IHM_בריכת_נחל_עיט.jpeg,
 node/7384313479,spring,בריכת סלמנדרות,32.852527,35.239196,,,
+node/6796722585,spring,בריכת עין כסבר,31.601015,35.072329,ברכה גדולה ונקייה בעומק של כמה מטרים שממולאת מהנביעה של עין כסבר.,https://upload.wikimedia.org/wikipedia/commons/3/3d/West_Bank_Hiking_Map.jpg,
 node/7911967185,spring,בריכת פאחם,32.966025,35.819632,,https://upload.wikimedia.org/wikipedia/commons/6/6f/IHM_בריכת_פאחם.jpeg,
 node/9720349333,spring,בריכת שונדי,33.074741,35.504464,,https://upload.wikimedia.org/wikipedia/commons/3/3d/IHM_בריכת_שונדי_1.jpeg,
 way/906913505,spring,בריכת תמסח,32.552529,34.928016,,https://upload.wikimedia.org/wikipedia/commons/c/c0/IHM_בריכת_תמסח.jpeg,
@@ -194,8 +198,10 @@ node/11399959069,spring,חמי ישע,31.451124,35.39575,נביעה גפרתית
 node/278472973,spring,חמי מזור,31.41949,35.377097,,,
 node/9150620217,spring,מי דמומית,32.601057,35.077053,"פינת חמד בצילו של אקליפטוס ענק, מים זורמים ממעיינות שלף ודמומית.",https://upload.wikimedia.org/wikipedia/commons/4/49/IHM_מי_דמומית.jpeg,
 node/8764940009,spring,מעיין אלוני הבשן,33.039888,35.839204,,,
+way/501901138,spring,מעיין אלישע,31.870469,35.444835,,,Q6585622
 way/251771495,spring,מעיין אלרואי,32.713302,35.101778,,https://upload.wikimedia.org/wikipedia/commons/8/8e/IHM_מעיין_אלרואי.jpeg,Q6836918
 node/11157740205,spring,מעיין אניעם,32.954913,35.741473,בריכה רדודה בין העצים,,
+way/1552123863,spring,מעיין ארז,31.934636,35.277188,,,
 node/13059953870,spring,מעיין דודו (עין סבא),31.800584,35.18599,מעיין יפה ששופץ בצל קני סוף,https://upload.wikimedia.org/wikipedia/commons/6/64/IHM_מעיין_דודו.jpeg,
 node/9794982517,spring,מעיין הבוקרים,32.969771,35.61873,מקום מדהים רק לשמור על הניקיון,https://upload.wikimedia.org/wikipedia/commons/1/14/IHM_מעיין_הבוקרים.jpeg,
 node/12039314580,spring,מעיין הג'מוסים,32.361084,34.921618,,,
@@ -207,6 +213,8 @@ node/13427512150,spring,מעיין השחר,31.68121,34.688284,,,
 node/13130527701,spring,מעיין השמחה,31.714554,34.970034,,https://upload.wikimedia.org/wikipedia/commons/f/fe/IHM_מעיין_השמחה.jpeg,
 node/5749757233,spring,מעיין התאנה,32.574402,35.117569,,https://upload.wikimedia.org/wikipedia/commons/9/9d/Israel_Hiking_Map_5.jpeg,
 way/1211938032,spring,מעיין חרוד,32.550618,35.364162,,,
+node/11266047987,spring,מעיין חרשה,31.941804,35.15373,,https://upload.wikimedia.org/wikipedia/commons/2/2e/IHM_עין_חרשה.jpeg,Q141585481
+node/8926944317,spring,מעיין יאסוף,32.11053,35.237561,,,
 node/14331764202,spring,מעיין לבנה,32.841167,35.736389,"בריכה בקוטר 2.5 מטר ובעומק 1.3 מטר. לזכרו הטוב של ליבנה שלוי, איש הגולן ויותר מזה - איש של אנשים. גדל ביונתן ושם הקים את ביתו. איש ידיעת הארץ בכלל והגולן בפרט. ליבנה נלקח מאיתנו למחרת יום הכיפורים התשפ""ו והוא בן 42. השאיר אחריו משפחה וחברים המומים",https://images.mapeak.com/4f0d369d989b2425325442062f2f851c.jpg,
 node/2968533060,spring,מעיין מפל הטחנה,32.620819,35.091086,המים מגיעים מעין ריחניה תחילתו של נחל השופט.,https://upload.wikimedia.org/wikipedia/commons/1/1f/IHM_מפל_התחנה.jpeg,
 node/563287162,spring,מעיין מרים,31.765198,35.161519,מעיין בתחתית מסגד נטוש שזורם לתוך שוקת. בשוקת יש פתח לניקבה יפה שמובילה בסוף לראש המסגד.,https://upload.wikimedia.org/wikipedia/commons/9/99/IHM_מעיין_מרים.jpeg,
@@ -214,17 +222,23 @@ node/14070983101,spring,מעיין נצח ישראל,32.506657,34.975582,מעי�
 node/278469815,spring,מעיין עין גדי,31.466583,35.387898,בריכת מעיין יפה ורדודה,https://upload.wikimedia.org/wikipedia/commons/7/75/Israel_Hiking_Map_עין_גדי.jpeg,
 node/12346618141,spring,מעיין עין חמד,31.797157,35.126071,,,
 node/11940058969,spring,מעיין רמת מגשימים,32.846036,35.815805,,,
+node/6797213485,spring,מעיין שבעת המינים,31.604154,35.08871,מעיין שזורם לתוך ברכה קטנה ויפה בסלע.,https://upload.wikimedia.org/wikipedia/commons/6/6e/West_Bank_Hiking_Map_5.jpg,
 node/5551101573,spring,מעיינות אבליים – עין אל וסטא,32.823729,35.255898,,https://upload.wikimedia.org/wikipedia/commons/b/b5/Israel_Hiking_Map_II_מעיינות_אבליים.jpeg,
 node/5551101572,spring,מעיינות אבליים – עין אל קזיזה,32.823812,35.256119,,https://upload.wikimedia.org/wikipedia/commons/6/6b/Israel_Hiking_Map_I_מעיינות_אבליים.jpeg,
 node/520410778,spring,מעיינות דן,33.249538,35.650514,"הנביעה של נחל דן, במקום טריבונת אבן קטנה.",https://upload.wikimedia.org/wikipedia/commons/3/37/IHM_מעיינות_דן.jpeg,
 node/9979827398,spring,מעיינות רובשייה,33.088295,35.65457,מעין קטן ללא בכת שיכשוך .,https://upload.wikimedia.org/wikipedia/commons/1/18/IHM_מעיינות_רובשייה.jpeg,
 node/9979827399,spring,מעיינות רובשייה,33.083192,35.653331,,,
+node/6893249885,spring,מעין עמק זרקא עליון,32.055891,35.09353,,,
 way/459813471,spring,מעין תימנה,31.78401,34.833613,מעבר נחל תמנה מתחת לכביש 6. מעבר לכל סוגי הרכב. המקום נקרא גם עין יובל. ברכת טבילה נחמדה. ספסלי פיקניק ועצי פרי.,https://upload.wikimedia.org/wikipedia/commons/0/03/Israel_Hiking_Map_נחל_תמנה_1.jpeg,
 node/278473384,spring,נחל מימלא,32.863889,35.456944,,,
 node/11017228349,spring,נחל תנינים,32.540129,34.995697,,https://upload.wikimedia.org/wikipedia/commons/b/b0/IHM_נחל_תנינים_1.jpeg,
 node/278476472,spring,עיו ורדית,32.973611,35.490278,,,Q26764298
 node/9000631397,spring,עיינות עדן,32.982696,35.73309,,https://upload.wikimedia.org/wikipedia/commons/2/29/IHM_עינות_סלוקיה.jpeg,
+node/6594478385,spring,עין א־דלבה,31.610483,35.145519,בריכה גדולה ומגודרת. בדרך כלל המים עמוקים וניתן להיכנס לשחות.,https://upload.wikimedia.org/wikipedia/commons/f/f9/West_Bank_Hiking_Map_11.jpg,Q35240095
+node/5368467124,spring,עין א־סעביה,31.529943,35.033418,,,
+node/6797208585,spring,עין א־צפא,31.584212,35.056402,נביעה קטנה בתוך בור שזורמת לקערה ואז לבור. ניתן לרדת לבור בסולם.,https://upload.wikimedia.org/wikipedia/commons/5/54/West_Bank_Hiking_Map_14.jpg,
 node/6898506530,spring,עין א־תחתא,32.823242,35.252296,אתר לשימור של קבוצה קטנה של סלמנדרות אשר נפגעות מנוכחות אדם בפרט מכפות רגליים. מציע לשכב על מזרון מתנפח על מנת לשמור על סביבת המחייה של החייה הנדירה והיפה הזאת.,https://upload.wikimedia.org/wikipedia/commons/b/b9/Israel_Hiking_Map_מעין.jpeg,
+node/12075550776,spring,עין א־תינה,31.54242,35.016221,,,Q35241478
 node/3124545000,spring,עין אביאל,32.53937,34.994829,"מפל נסתר בין הקנים על גדת נחל תנינים, מוצל וטוב לרחצה, חיבור נחל אלונה לנחל תנינים.",https://upload.wikimedia.org/wikipedia/commons/6/6a/Israel_Hiking_Map_עין_אביאל.jpeg,Q26764651
 node/278477916,spring,עין אביב,33.073058,35.491803,,https://upload.wikimedia.org/wikipedia/commons/d/d9/IHM_עין_אביב.jpeg,Q26764200
 node/278471123,spring,עין אבינועם,32.72353,35.333168,,,
@@ -259,10 +273,15 @@ node/9891439150,spring,עין אילן,33.168244,35.649955,,,
 node/1252332570,spring,עין איתמר,31.740972,35.146999,ידוע גם בשם עין אל בלד או עין אורה - מעיין ניקבה עם בריכה צלולה במיוחד בגיא היורד לנחל רפאים.,https://inature.info/w/images/b/b6/Ein_itamar1.jpg,Q26770981
 node/2753757700,spring,עין אל בלד,32.719692,35.071598,"המעין מלא זבל, מים רדודים והרבה ירוקת. אין הרבה סיבות להגיע.",https://upload.wikimedia.org/wikipedia/commons/0/0f/Israel_Hiking_Map_עין_אל_בלד.jpeg,
 node/5177319272,spring,עין אל בעידה,32.7411,35.459102,"בריכה יפה ורחבה בעומק של כמטר, בצידה שולחן וספסל עם צל נעים.",https://upload.wikimedia.org/wikipedia/commons/a/a6/IHM_עין_אלבעידה.jpeg,
+node/9999292217,spring,עין אל מג׳נונה,31.572991,35.075027,מעיין יפה עם נקבה שהופכת צרה מאוד אחרי כמה מטרים. מחוץ לנקבה יש בריכה רדודה ומסביב צמחיית מים.,https://upload.wikimedia.org/wikipedia/commons/a/a6/IHM_עין_אל_מג׳נונה.jpeg,
 node/13081120774,spring,עין אל מנסורה,32.891782,35.413937,"עין אל-מנצורה הוא מעיין שכבתי היסטורי ממערב לכפר מנצורה. מי המעיין שימשו לצרכי משק בית וחקלאות, והם חולקו בין תושבי מנצורה ומע'אר. סמוך למעיין נמצא עץ שיזף גדול ומקודש בדתות שונות.",,
+node/5368467125,spring,עין אל מעמודיה,31.532661,35.04076,,,
 node/13376467095,spring,עין אל מקלה,32.681727,35.664754,,,
+node/13159348301,spring,עין אל עווינת,31.597156,35.061433,בריכה רדודה ומלוכלכת שסיפקה מים למצודה,https://upload.wikimedia.org/wikipedia/commons/4/4c/IHM_עין_מנעין.jpeg,
 way/807737028,spring,עין אל פארס,32.905813,35.78663,"בריכת בטון טובה לשחיה. במקום ניטעו עצים לטובת הצל, עיזרו לטפחם",https://upload.wikimedia.org/wikipedia/commons/0/03/IHM_עין_אל_פארס.jpeg,
+node/12731923811,spring,עין אל קס'ב,32.111307,35.305934,,,
 node/278478465,spring,עין אל-אבוירה,30.807778,35.195,,,
+node/14339583926,spring,עין אל-ע'רביה,32.06371,35.208303,,,
 node/278477918,spring,עין אלה,33.11667,35.649954,אין פה כלום,,
 node/4383349073,spring,עין אלון,32.726848,35.022947,בריכה רדודה אבל רחבה שמלאה מים נקיים רוב הזמן. לעיתים חוסמים את הזרימה אליה ואז היא יבשה.,https://upload.wikimedia.org/wikipedia/commons/a/a2/Israel_Hiking_Map_עין_אלון.jpeg,Q26769763
 node/12825836731,spring,עין אלקסב,33.267402,35.776815,,,
@@ -288,6 +307,7 @@ node/278473204,spring,עין ביריה,32.981944,35.494444,,,Q26764296
 node/2852982108,spring,עין בית עיטאב,31.736231,35.05479,"עין בית עיטאב שימש את תושבי הכפרים ששרידיהם, מהתקופה הביזנטית, הצלבנית והערבית, נמצאים בהמשך השביל המסומן באדום, כ-300 מטר מעל המעיין. משמעות שמו הערבי של המעיין ""עין חוד"" היא ""מעיין השוקת"". למעיין נקבה באורך כ-40 מטר שאליה יורדים 3 פירים.",https://upload.wikimedia.org/wikipedia/commons/7/7f/Israel_Hiking_Map_עין_בית_עיטאב.jpeg,
 node/278477250,spring,עין בן מכיר,32.988889,35.493056,,,Q26764294
 node/1282821195,spring,עין בניאס,33.248422,35.69459,מעיין נחל חרמון,https://upload.wikimedia.org/wikipedia/commons/d/da/IHM_עין_בניאס.jpeg,
+node/6797209585,spring,עין בקר,31.605581,35.078179,מעיין סגור בתוך ברכת בטון נעולה ממנה המים נשאבים לשימוש התושבים. יש בתחתית הברכה ברז ממנו ניתן לשטוף את הפנים. לפעמים הבריכה פתוחה ויש סולם שמאפשר להיכנס.,https://upload.wikimedia.org/wikipedia/commons/4/4a/West_Bank_Hiking_Map_17.jpg,
 node/278474330,spring,עין בר יוחאי,32.980556,35.441667,,,
 node/12901581501,spring,עין ברדיה,30.714466,35.063073,סדרת גבים נחמדה אחרי שטפונות,https://upload.wikimedia.org/wikipedia/commons/4/41/IHM_עין_ברדיה.jpeg,
 node/278477543,spring,עין ברזית,33.016667,35.316667,,,Q35242619
@@ -301,6 +321,7 @@ node/4557350725,spring,עין ג'ויזה מזרחי,33.034301,35.840897,"ברי
 node/6396754785,spring,עין ג'ונס,32.68207,35.666462,"עין א-ריח או עין ג'ונס. מעיין גופרתי חם נובע מתוך מבנה חמאם טורקי שהגג שלו נהרס. בסביבת המעיין אתר מרחצאות רומי מהמאה השנייה לספירה, הגישה מכיון כביש המערכת הירדני שמאחורי חמת גדר. דרך עפר מובילה למעיין החם, ומשם לכל אזור המרחצאות העתיקים.",https://upload.wikimedia.org/wikipedia/commons/d/d8/Israel_Hiking_Map_עין_א-ריח_או_עין_ג'ונס.jpeg,
 node/278477660,spring,עין גבול,32.571389,35.494444,,,Q26764099
 node/8099768117,spring,עין גבר,32.999721,35.496427,"חלל הנביעה סגור ואין גישה אליו. זרם עדין של מים יוצא החוצה לבריכה קטנה ורדודה במיוחד. יש ספסלים, צל, ופחים בסביבה ליד.",https://upload.wikimedia.org/wikipedia/commons/3/37/IHM_עין_גבר.jpeg,
+node/6274599385,spring,עין גדור,31.634826,35.09133,בערבית עין ג׳ודור. מעיין שנובע מצינור. אפשר להיכנס לנקבה קצרה דרך פתח שנמצא כמה מטרים מעל הצינור.,https://upload.wikimedia.org/wikipedia/commons/0/08/IHM_עין_גדור.jpeg,
 node/4275328754,spring,עין גדעון,32.640888,35.280338,מספיק עמוק כדי לקפוץ,https://upload.wikimedia.org/wikipedia/commons/a/a8/Israel_Hiking_Map_עין_גדעון.jpeg,
 way/1464925516,spring,עין גוזי,32.993536,35.510802,מעיין שכבה אכזב. שמו על שם האגוז שקד. במקום אמפי קטן וספסלים לצד עצים.,https://upload.wikimedia.org/wikipedia/commons/9/9b/Mapeak_עין_גוזי.jpeg,
 node/3791307665,spring,עין גופרה,32.804026,35.642127,מעיין חם על שפת הכינרת שנחשף רק כשהמפלס נמוך,,
@@ -316,6 +337,7 @@ node/4119166222,spring,עין געתון,33.012981,35.1937,,https://upload.wikim
 node/6114760284,spring,עין גרגה,32.96508,35.384636,,https://upload.wikimedia.org/wikipedia/commons/3/37/Israel_Hiking_Map_עין_גרגה.jpeg,Q26769174
 node/1008274955,spring,עין גרס תחתית,31.711311,35.066209,,,
 node/278473015,spring,עין גת חפר,32.7375,35.320833,,,
+node/11179352937,spring,עין ג׳אלא,31.6195,35.073278,מעיין שכוסה בבטון והמים נשאבים במשאבות,https://upload.wikimedia.org/wikipedia/commons/7/75/IHM_עין_ג׳אלא.jpeg,Q35241874
 node/278474520,spring,עין דאח,32.713889,35.477778,,,Q26764426
 node/278474720,spring,עין דבורה,32.7,35.380556,,,
 node/4486688463,spring,עין דביר,32.925948,35.557563,"מעיין נחמד עם נוף מדהים לזכרו של דביר מור ז""ל",https://upload.wikimedia.org/wikipedia/commons/9/96/Israel_Hiking_Map_עין_דביר.jpeg,
@@ -325,7 +347,9 @@ node/278478146,spring,עין דובשן,32.946248,35.554535,,,Q26764032
 node/14308466001,spring,עין דודא,32.781601,35.694046,מעיין קטן בין קני הסוף,,
 node/1987742567,spring,עין דולב,31.738334,35.026339,מעיין בתוך מבנה מרובע שקוע. הכניסה בתוך עץ אלה. ייתכן שיבש.,https://upload.wikimedia.org/wikipedia/commons/4/48/IHM_עין_דולב.jpeg,
 node/278470474,spring,עין דור,32.643059,35.391661,,,Q26764029
+node/2944269553,spring,עין דיוק,31.895849,35.421739,מעין בשטח A בתחום יריחו,https://upload.wikimedia.org/wikipedia/commons/6/6e/IHM_עין_דיוק.jpeg,
 node/274607835,spring,עין דייש,32.705556,35.488889,,,Q26764429
+node/14507883884,spring,עין דילבה,31.985715,35.09524,,,
 node/3908538668,spring,עין דישון,33.078381,35.510181,,https://upload.wikimedia.org/wikipedia/commons/1/1d/IHM_עין_דישון.jpeg,
 node/7902542785,spring,עין דלבה,31.743421,35.145835,בריכה גדולה מתחת לעץ תאנה שלעתים יבשה.,https://upload.wikimedia.org/wikipedia/commons/d/d8/IHM_עין_עוד_מלבדו.jpeg,
 node/5163609122,spring,עין דמומית,32.601548,35.078594,"צינור ברזל חלוד ממנו נובעים מים בסבך פטל אימתני. זרימה יפה כל ימות השנה, ליד הנביעה משטח סלע גיר המתאים לפיקניק.",https://upload.wikimedia.org/wikipedia/commons/6/6e/Israel_Hiking_Map_עין_דמומית.jpeg,Q26765523
@@ -347,6 +371,7 @@ node/278477209,spring,עין השיירה,33.014668,35.149975,,,Q26763758
 node/3791307279,spring,עין השלום,32.757996,35.656792,בריכה 2X3 מים צלולים עומק מטר וחצי יש קצת צל,https://upload.wikimedia.org/wikipedia/commons/8/88/Israel_Hiking_Map_עין_השלום.jpeg,
 node/8818631319,spring,עין השלום הדרומי,32.754018,35.657897,מים ירוקים מלוכלכים לא נראה ראוי לרחצה,,
 node/13479523201,spring,עין השניים,32.619438,35.102745,"מעיין על שם אפרים טיקטין ואליעזר קרונגולד שנרצחו במקום בו' ניסן תרצ""ח 7.4.1938 ע""י 30 ערבים מריחניה הסמוכה שארבו להם.",https://upload.wikimedia.org/wikipedia/commons/c/c0/IHM_עין_השניים_1.jpeg,
+node/6594665186,spring,עין ואדי א־דור,31.603649,35.13665,נביעה ובריכה קטנה שממנה המים מוזרמים בצינור להשקיית הכרמים.,https://i.imgur.com/Krl1SLc.jpg,
 node/278473729,spring,עין זאב,32.633333,35.475,,,Q26764089
 node/4434032129,spring,עין זבד,32.975433,35.428402,מעיין שכבה עונתי קטן בתוך בור מתחת לעץ האלון.,https://upload.wikimedia.org/wikipedia/commons/9/95/Israel_Hiking_Map_עין_זבד.jpeg,Q26764315
 node/2216945504,spring,עין זבול,33.006897,35.333717,,https://upload.wikimedia.org/wikipedia/commons/e/e3/Israel_Hiking_Map_עין_זבול.jpeg,Q26764563
@@ -376,6 +401,7 @@ node/278478366,spring,עין חוסן,32.998611,35.306944,,,Q26764330
 node/4359866796,spring,עין חוקוק,32.886832,35.481661,,,Q16133352
 node/278473296,spring,עין חור,33.066667,35.583333,,,
 node/278473750,spring,עין חור,33.084836,35.18068,,,Q26769264
+node/12059982769,spring,עין חורסה,31.483217,35.01485,מעיין שנובע לתוך בריכת בטון גדולה ועמוקה,https://upload.wikimedia.org/wikipedia/commons/a/ad/IHM_עין_חורסה.jpeg,
 node/7706571485,spring,עין חושניה,33.00282,35.825053,,,Q6578540
 node/2216881846,spring,עין חותם,33.004507,35.344063,"מעיין יפהפה, צלול ונקי עם בריכה קטנה בתוך מבנה ועוד בריכה מתחת. יש מספר נביעות גם מסביב.",https://upload.wikimedia.org/wikipedia/commons/a/a7/Israel_Hiking_Map_עין_חותם.jpeg,Q26764561
 node/278477704,spring,עין חיזר - עין קאזאן,32.713185,35.414689,,,Q26764424
@@ -395,6 +421,7 @@ node/278473691,spring,עין חצבה,30.800012,35.25002,,,
 node/5835083086,spring,עין חרדלית,33.043212,35.185954,חלק מהתוואי של נחל כזיב ובתחום שמורת הטבע. במקום קבוצה של בריכות רדודות (מטר בערך בשיא הגובה) ומוצלות בדרגות צלילות שונות. 5 דקות הליכה קלה מחניון חרדלית (החניון והכניסה חינם). מומלץ למשפחות עם ילדים קטנים.,https://upload.wikimedia.org/wikipedia/commons/a/a3/IHM_נחל_כזיב.jpeg,Q26769231
 node/278474094,spring,עין חרוד,32.54959,35.355896,,https://upload.wikimedia.org/wikipedia/commons/1/18/IHM_עין_חרוד.jpeg,
 node/4639598651,spring,עין חרמון,33.24892,35.752773,"בריכת בטון מרובעת המשקיפה על החרמון. קרקעית בוצית, אך הנוף מדהים!",https://upload.wikimedia.org/wikipedia/commons/9/96/Israel_Hiking_Map_עין_חרמון.jpeg,
+node/14105949460,spring,עין חרמיה,32.009911,35.253128,,,
 node/7728011386,spring,עין חרצית,32.692631,35.502295,,https://upload.wikimedia.org/wikipedia/commons/6/62/IHM_עין_חרצית.jpeg,Q26764713
 node/6220919085,spring,עין חרת,31.785677,35.145065,מעיין שנובע מתוך נקבה של 10 מטרים לבריכה עם מים רדודים.,https://upload.wikimedia.org/wikipedia/commons/5/59/Israel_Hiking_Map_עין_חרת.jpeg,
 node/4804488420,spring,עין חשק,33.110834,35.650188,,https://upload.wikimedia.org/wikipedia/commons/0/04/IHM_עין_חשק.jpeg,
@@ -404,6 +431,7 @@ node/2216945506,spring,עין טבעת,33.00568,35.32724,,https://upload.wikimed
 node/278476951,spring,עין טובים,32.961372,35.610325,,,Q26762089
 node/1969201311,spring,עין טורה,31.749402,35.062935,"מעיין קטן ויפה בתוך מערה. המים בעומק 30 ס""מ.",https://upload.wikimedia.org/wikipedia/commons/2/2b/IHM_עין_טורה.jpeg,
 node/278471127,spring,עין טחבית,32.654008,35.454419,,,Q26764083
+node/9999299917,spring,עין טחונה,31.568327,35.085117,נביעה שזורמת לבריכה יפה בגודל 4X6 מטרים ובעומק של כמטר.,https://upload.wikimedia.org/wikipedia/commons/b/b3/IHM_עין_טחונה.jpeg,
 node/1125521744,spring,עין טייסים,31.772873,35.095766,נקבה בנויה המזינה בריכה בעומק מטר וחצי. מחזיקה מים נקיים עד אמצע הקיץ.,https://upload.wikimedia.org/wikipedia/commons/1/13/IHM_עין_טייסים.jpeg,
 node/12960664265,spring,עין טי״ש,31.74153,35.146998,נקבה מרשימה יבשה בין שורשים של עץ תאנה,,
 node/9130347517,spring,עין טמיר,33.041453,35.250089,מעין שופע בקצה נקבה חצובה וארוכה בגדת נחל כזיב. ניתן ללכת בנקבה עם פנס. לקראת הסוף צריך לצלול כדי להגיע לנביעה.,https://upload.wikimedia.org/wikipedia/commons/a/a8/Israel_Hiking_Map_עין_טמיר.jpeg,Q26764636
@@ -444,6 +472,8 @@ node/7807979785,spring,עין כיף,32.83122,35.764756,בריכה בין העצ
 node/8393580635,spring,עין כלנית,32.59963,35.049162,"מעין קטן ללא מקום מוצל לשבת. צולם באביב, לרוב יש שם פחות מים...",https://upload.wikimedia.org/wikipedia/commons/0/02/IHM_עין_כלנית.jpeg,Q26766996
 node/10792206405,spring,עין כמון,32.910662,35.350423,"ידוע גם בשם עין כמאנה. מעיין שנובע כל השנה, בית גידול רגיש לסלמנדרה כתומה. ניתן לראות ראשנים רבים בסתיו ובחורף, שמרו עליהם.",https://upload.wikimedia.org/wikipedia/commons/d/df/IHM_עין_כמאנה_כמון.jpeg,
 node/704654331,spring,עין כנף,32.863079,35.71286,"בריכת אבן טובה לטבילה, ועוד 2 בריכות רדודות, טרסות לאוהלים",https://upload.wikimedia.org/wikipedia/commons/c/ce/Israel_Hiking_Map_עין_כנף.jpeg,Q16340803
+node/6796722586,spring,עין כסבר,31.599181,35.072276,הנביעה של עין כסבר נובעת לתוך בור מים ומוזרמת לברכה הגדולה שצפונית אליה.,https://upload.wikimedia.org/wikipedia/commons/3/36/West_Bank_Hiking_Map_19.jpg,
+node/12022230669,spring,עין כסיח,31.635092,35.086889,מעיין שנובע מהקיר לתוך בריכה רדודה ומלוכלכת. ליד המעיין יש קשת יפה.,https://upload.wikimedia.org/wikipedia/commons/a/ad/IHM_עין_כסיח.jpeg,Q35240587
 node/2770441305,spring,עין כסלון,31.777309,35.05217,מעין מטופח בצורת בוטן עם מעט מים עמוקים,https://upload.wikimedia.org/wikipedia/commons/d/dc/Mapeak_עין_כסלון.jpeg,
 node/2819156033,spring,עין כפירה,31.830057,35.090855,מעיין יפה ונסתר מאחורי עץ תאנה גדול. הבריכה בעומק מטר.,https://upload.wikimedia.org/wikipedia/commons/e/eb/IHM_עין_כפירה.jpeg,Q26765678
 node/4637430820,spring,עין כפר,32.570243,35.11418,"עין כפר שימש מקור המים המרכזי של תושבי הכפר הערבי אלכפרין, שחורבותיו נמצאות במעלה הגבעה. כיום משמשים המים להשקיית עדרי הבקר של תושבי הסביבה, ולכן סביבת המעיין מלוכלכת מצואה של פרות. לפני שהמים יוצאים אל השוקת ממנה שותות הפרות, הם נאגרים במבנה בטון קטן.",https://upload.wikimedia.org/wikipedia/commons/8/82/IHM_עין_כפר.jpeg,Q26766886
@@ -458,6 +488,7 @@ node/13092443579,spring,עין לציון,31.798546,35.193474,בריכה יפה 
 node/4970268430,spring,עין מבשר,31.801043,35.158245,"מעיין קטן, רדוד ונחמד המעיין נבנה לזכר סא""ל עמנואל מורנו ז""ל שנפל בקרב במלחמת לבנון השנייה",https://upload.wikimedia.org/wikipedia/commons/9/90/Israel_Hiking_Map_עין_מבשר.jpeg,
 node/3734603238,spring,עין מגדל,32.502564,35.45105,"בריכה יפה, נקייה ומוצלת, מלאה כל השנה",https://upload.wikimedia.org/wikipedia/commons/6/6d/Israel_Hiking_Map_עין_מגדל_1.jpeg,Q26766856
 way/930344304,spring,עין מודע,32.479114,35.455936,"בריכה מעולה, הליכה של כחצי ק""מ מהחניה. יש עצים, שולחנות וספסלים.",https://upload.wikimedia.org/wikipedia/commons/f/fb/Israel_Hiking_Map_עין_מודע.jpeg,Q26763587
+node/14069143720,spring,עין מוזרב,32.213454,35.222461,,,
 node/5736925821,spring,עין מוקש,33.097715,35.817302,"באר עמוקה מאוד שהיתה שייכת לכפר הצ'רקסי זיוון, גם בשנים שכונות כשהמפלס נמוך מאוד ניתן לעלות בעזרת גרם המדרגות",https://upload.wikimedia.org/wikipedia/commons/3/36/IHM_עין_מוקש.jpeg,
 node/6427257985,spring,עין מוקשון,33.098603,35.81584,"כ250 מטר מהחניה, מעבר לסוללת עפר מימין לשביל המוביל לעין מוקש המוכר.",https://upload.wikimedia.org/wikipedia/commons/2/22/Israel_Hiking_Map_עין_מוקשון.jpeg,
 node/278476772,spring,עין מור,30.833028,34.770573,,,Q26763588
@@ -472,6 +503,7 @@ node/2365279494,spring,עין מינהר,31.730249,35.102025,,,
 node/4119166214,spring,עין מירב,33.009411,35.206001,נביעה עם בריכת אגירה קטנה שסביבה ספסלים ושולחן.,https://upload.wikimedia.org/wikipedia/commons/d/db/Israel_Hiking_Map_עין_מירב_3.jpeg,
 node/278477578,spring,עין מירון,32.978577,35.43757,מעיין שנשאב והמים מוזרמים בהמשך הנחל מזרחית לכביש.,https://upload.wikimedia.org/wikipedia/commons/e/ef/IHM_עין_מירון.jpeg,
 node/274607821,spring,עין מלקוח,32.408333,35.488889,,,
+node/13159351902,spring,עין מסאס,31.598361,35.095056,נביעה יפה בתחתית המצוק שנאספת לבריכה קטנה וצלולה ומשם מוזרמת לבריכת בטון סגורה שניתן לשחות בה.,https://upload.wikimedia.org/wikipedia/commons/f/fc/IHM_עין_מסאס.jpeg,
 node/278478593,spring,עין מסח,32.6875,35.427778,,,
 node/278474363,spring,עין מסיק,32.675,35.4375,,,
 node/2635420254,spring,עין מסלע,31.728346,35.10056,נביעה של עין מסלע מתוך מערה,https://upload.wikimedia.org/wikipedia/commons/c/c1/IHM_עין_מסלע_3.jpeg,
@@ -522,14 +554,17 @@ node/1013126670,spring,עין סמוכה,32.95695,35.429248,לפעמים יבש,
 node/8819431917,spring,עין סעדיה,32.789856,35.027409,נביעת סעדיה הראשית . יש מתחברת לבריכה גדולה וממשיכה לנחל!,https://upload.wikimedia.org/wikipedia/commons/8/8d/IHM_עין_סעדיה.jpeg,Q26766894
 node/9526712417,spring,עין סעדים,31.752688,35.126166,מעיין קטן עם נקבה,https://upload.wikimedia.org/wikipedia/commons/6/69/IHM_עין_סעדים_1.jpeg,
 node/1966769088,spring,עין ספיר,31.760108,35.132991,מעיין צלול וקר בתוך מערה,https://upload.wikimedia.org/wikipedia/commons/d/db/Israel_Hiking_Map_עין_ספיר.jpeg,Q26765665
+node/9999295117,spring,עין ספסף,31.569818,35.082241,בריכה בינונית יפה בעומק של כמטר.,,
 node/6122046352,spring,עין סרטבה,32.981407,35.375153,,https://upload.wikimedia.org/wikipedia/commons/e/e0/Israel_Hiking_Map_עין_סרטבה.jpeg,
 node/9034195217,spring,עין סרטן,32.501946,35.001569,"בריכת מים, עד גובה המותן, בנחל ברקן.",https://upload.wikimedia.org/wikipedia/commons/0/01/IHM_עין_סרטן.jpeg,
+node/14069143731,spring,עין ע'רביה,32.213323,35.213235,,,
 node/274607825,spring,עין עברונה,29.672913,35.013917,,https://upload.wikimedia.org/wikipedia/commons/d/d9/Israel_Hiking_Map_עין_עברונה.jpeg,Q26764203
 node/5151521174,spring,עין עדעד,32.612332,35.224326,מעיין עם כמה בריכות רדודות. שופץ ע״י רשות ניקוז קישון ותושבי היוגב. ההגעה דרך השער האחורי של מושב היוגב בדרך מתאימה לכל רכב.,https://upload.wikimedia.org/wikipedia/commons/7/7a/עין_עדעד.png,Q26769801
 node/278477485,spring,עין עדשים,32.633388,35.285575,,,Q26764084
 node/4624806711,spring,עין עובדיה,32.772434,34.993634,,https://upload.wikimedia.org/wikipedia/commons/3/31/IHM_עין_עובדיה.jpeg,Q26766911
 node/7902848185,spring,עין עוד מלבדו,31.742946,35.146173,בריכה יבשה,https://upload.wikimedia.org/wikipedia/commons/1/14/IHM_tint_1.jpeg,
 node/4967573784,spring,עין עוזי התחתון,31.758116,35.138498,הבריכה הקטנה של עינות עוזי מתייבשת בקיץ.,https://upload.wikimedia.org/wikipedia/commons/a/a6/Israel_Hiking_Map_2.jpeg,
+node/13068997101,spring,עין עולייקה,31.994118,35.21452,מעין בתוך חפירה,https://upload.wikimedia.org/wikipedia/commons/9/91/IHM_עין_עולייקה.jpeg,
 node/7551022685,spring,עין עופר,31.776473,35.067843,מעיין קטן ומגודר,https://upload.wikimedia.org/wikipedia/commons/c/ce/Israel_Hiking_Map_עין_עופר.jpeg,
 node/278471095,spring,עין עופרים,30.87166,35.271109,,,Q26763494
 node/2326610497,spring,עין עזי,32.594869,35.179622,מעיין די עמוק בתוך מבנה הרוס,https://upload.wikimedia.org/wikipedia/commons/a/a1/IHM_עין_עזי.jpeg,Q26770079
@@ -557,6 +592,7 @@ node/4825998676,spring,עין ערבות,33.053298,35.44233,מעיין קטן ו
 node/5061780385,spring,עין ערן,31.757251,35.12655,אחת הבריכות של מעיין עין אשקף. קרויה על שמו של ערן דן גור - שנפל בעזה בשנת 2008.,https://upload.wikimedia.org/wikipedia/commons/8/88/Israel_Hiking_Map_עין_ערן_.jpeg,
 node/278476251,spring,עין ערפד,32.725556,35.415278,,,
 node/10696848805,spring,עין פארעם,32.980445,35.528674,,https://upload.wikimedia.org/wikipedia/commons/5/5e/IHM_עין_פארעם.jpeg,
+node/14069143721,spring,עין פוור,32.206288,35.235863,,,
 node/6747221186,spring,עין פועם,32.977707,35.471382,,https://upload.wikimedia.org/wikipedia/commons/f/fb/Israel_Hiking_Map_עין_פועם.jpeg,Q26764553
 node/5721284321,spring,עין פוריה,32.730205,35.554955,,,Q26764703
 node/3675335193,spring,עין פחורה,33.002327,35.689156,בריכת מים צלולים קטנה אך נקייה ומוצלת מאוד מקום קלסי להפסקת רכיבה או פיקניק משפחתי,https://upload.wikimedia.org/wikipedia/commons/1/1b/Israel_Hiking_Map_עין_פחורה.jpeg,
@@ -565,9 +601,11 @@ node/278478014,spring,עין פטל,32.7,35.533333,,,
 node/2903300744,spring,עין פיזל,33.259456,35.758736,מעיין מלא במים זורמים כל השנה. קרקעית בוצית אך לא מפריע. שולחנות ליד המעיין. ניתן להגיע עם האוטו עד המעיין,https://upload.wikimedia.org/wikipedia/commons/f/f6/IHM_עין_פיזל.jpeg,
 node/4121590848,spring,עין פינה,32.972011,35.524951,,https://upload.wikimedia.org/wikipedia/commons/a/a2/IHM_עין_פינה.jpeg,
 node/1735641949,spring,עין פיק,32.775326,35.701452,,,Q6595349
+node/14069143732,spring,עין פירוז,32.219144,35.21555,,,
 node/1518072771,spring,עין פית,33.224325,35.705113,"עֵין פִית (בערבית: عين فيت) הוא כפר סורי הרוס הממוקם בחלקה הצפוני של רמת הגולן הישראלית, בגובה 550 מטר מעל פני הים, באגן הניקוז של נחל פרע.",https://upload.wikimedia.org/wikipedia/commons/a/a0/Einfit.jpg,Q12410295
 node/278476504,spring,עין פלוגות האש,32.583333,35.516683,,,Q26763507
 node/3296007478,spring,עין פלוטית - המעיין הנסתר,30.95612,35.363886,"נביעה יפה של מים מליחים וחמימים כ-28 מעלות, בריכה טבעית עם אפשרות רחצה, עומק המים 1 מטר, במים דגים מיוחדים שישמחו לנשנש לכם את כפות הרגליים, המקום מוצל מוקף עצי דקל, פינה קסומה עם קצת יותר מידיי זבובים. שמרו על נקיון המקום. *המים אינם ראויים לשתיה.",https://upload.wikimedia.org/wikipedia/commons/c/c0/IHM_עין_פלוטית.jpeg,Q125388879
+node/14109400901,spring,עין פרוג'ה,31.688056,35.173046,מעיין שיוצא מתחת לבריכות ומתחבר לאמה התחתונה. הכניסה דרך מדרגות עתיקות.,,
 node/1544145600,spring,עין פרוד,32.938396,35.427861,מעין ושוקת לזכר הנשיא יצחק בן צבי. כעת המקים במצב מביש!,,
 node/1352159120,spring,עין פרור,32.628109,35.104107,"דקה הליכה משמורת נחל השופט, במקום ישנו את תל פרור כמו כן נחל בזרימה חלשה.
 המקום מתאים ללינה כחלק משביל רמות מנשה.",https://upload.wikimedia.org/wikipedia/commons/1/19/Israel_Hiking_Map_עין_פרור.jpeg,Q26766900
@@ -578,6 +616,7 @@ node/2631378915,spring,עין צובה,31.782888,35.129413,"בעבר המעין 
 node/278470064,spring,עין צוערים,33.041579,35.382864,,,
 node/278478461,spring,עין צוף,33.015032,35.150173,,,Q26762186
 node/278473495,spring,עין צור,32.550175,34.95171,עין צור הוא מעיין שכבה בשטח פארק רמת הנדיב. מקום יפהפה עם אמת מים פעילה שיוצאת ממעמקי המערה.,https://upload.wikimedia.org/wikipedia/commons/4/48/Israel_Hiking_Map_עין_צור.jpeg,Q26762187
+node/14069143719,spring,עין צור,32.201198,35.233485,,,
 node/9560290117,spring,עין צייוואנת,30.740894,34.954828,מעיין שמטפטף מתחת למפל פרסה גדול,https://upload.wikimedia.org/wikipedia/commons/6/6f/IHM_עין_צייוואנת.jpeg,
 node/4015354115,spring,עין ציפורי,32.732479,35.273037,,,Q26762171
 node/278475938,spring,עין צלמון,32.916672,35.373616,,,Q26762147
@@ -614,6 +653,7 @@ node/278475085,spring,עין רמיאל,32.946292,35.436116,"נביעה בתוך
 node/278477511,spring,עין רני,32.722222,35.326389,,,
 node/278477576,spring,עין רננים,32.729167,35.323611,,,
 node/10248758967,spring,עין רקת,32.807564,35.527285,"סדרת נביעות שזורמות לכינרת, אחת הנביעות נאגרת בבריכה שנפתחה לציבור לאחר מאבק משפטי. הגישה היא בהליכה על החוף בלבד.",https://upload.wikimedia.org/wikipedia/commons/1/17/IHM_עין_רקת.jpeg,
+node/13159370101,spring,עין רשרש,31.597792,35.091266,מעיין רדוד,,
 node/278478095,spring,עין שאול,32.523611,35.3625,,,Q26764115
 node/3183382221,spring,עין שביב,30.791563,34.851021,מי תהום גבוהים שגורמים להרבה צמחיה וסבך. פה ושם יש גם שלוליות קטנות.,https://upload.wikimedia.org/wikipedia/commons/1/1d/IHM_עין_שביב.jpeg,Q26768966
 node/278475821,spring,עין שביל,32.971809,35.397507,,https://upload.wikimedia.org/wikipedia/commons/1/18/Israel_Hiking_Map_עין_שביל_3.jpeg,Q26764322
@@ -668,8 +708,10 @@ node/278478647,spring,עינות אט,33.010498,35.207485,"משטח סלעי ה�
 node/278478474,spring,עינות אמתי,32.729167,35.330556,,,Q26764415
 node/2267231938,spring,עינות בוקר,31.780382,35.057465,"מעיין, בריכה קטנה, צל עצים עבותים ונדנדה. גם בסוף הקיץ הבריכה מלאה, אבל המים מעט ירוקים.",https://upload.wikimedia.org/wikipedia/commons/3/36/Mapeak_עינות_בוקר.jpeg,
 node/278477029,spring,עינות חסידה,32.517336,35.541653,,,Q26763761
+node/10301196209,spring,עינות כנר,31.50688,35.048749,,https://upload.wikimedia.org/wikipedia/commons/2/20/IHM_עינות_כנר.jpeg,Q35240548
 node/3493661849,spring,עינות כרכרה,33.077511,35.229267,מעיין שנשאב ברובו וחלק מהמים מוזרמים בנחל לבריכות רדודות ויפות,https://upload.wikimedia.org/wikipedia/commons/0/0e/Israel_Hiking_Map_עינות_כרכרה.jpeg,
 node/4257215540,spring,עינות לגיו,32.571458,35.174595,"פינת חמד בנחל קיני, בריכת מים צלולים וזורמים.",https://upload.wikimedia.org/wikipedia/commons/6/61/IHM_עין_קיני.jpeg,
+node/9967345218,spring,עינות מג'ור,31.491049,35.034338,סדרה של בריכות ובארות. ייתכן שיש גם נביעה.,https://upload.wikimedia.org/wikipedia/commons/8/82/IHM_עינות_מג׳ור.jpeg,
 node/278477859,spring,"עינות מהר""ל",32.633333,35.0,,,
 node/278473262,spring,עינות מחצצים,32.416667,35.533333,,,
 node/4178400338,spring,עינות נריה,33.013028,35.382878,"מספר נביעות מהמצוק שחלקן נאגרות בבריכות. הבריכה הגדולה מגודרת נגד פרות אבל מכוסה בעדשת מים.
@@ -716,6 +758,7 @@ node/2056841708,viewpoint,בורג' אל-קומאנדר,32.924501,35.073389,,,
 node/2056786931,viewpoint,בורג' אל-קרים,32.924834,35.067766,,,
 node/2063879191,viewpoint,בורג' נאבי סלאח,32.922864,35.073257,,,
 node/2056786939,viewpoint,בורג' סנג'אק,32.919182,35.066404,,,
+node/4336560589,viewpoint,בזק,32.375967,35.331768,,,
 node/7591899785,viewpoint,ביוב מפרשית,30.90198,34.514852,אתר לצפרות על ביוב מפרשית,,
 node/1212457265,viewpoint,בית עיטאב,31.734431,35.052845,,https://upload.wikimedia.org/wikipedia/commons/2/20/IHM_בית_עיטאב.jpeg,Q2904482
 node/9125900517,viewpoint,במת תצפיתנות,32.009459,34.861122,במת צילום למטוסים ליד חניון 26,,
@@ -886,6 +929,7 @@ node/278473300,viewpoint,מצפה גלבוע,32.483333,35.416667,,,
 node/9121003017,viewpoint,מצפה גלעד,31.807466,35.191231,פינת נוף לזכר גלעד וייל ז״ל. מספר ספסלים עם תצפית לכיוון גשר הרכבת.,https://upload.wikimedia.org/wikipedia/commons/6/66/IHM_viewpoint_19.jpeg,
 node/5569881160,viewpoint,מצפה דביר,30.869034,34.428532,,https://upload.wikimedia.org/wikipedia/commons/4/4a/Israel_Hiking_Map_מצפה_דביר.jpeg,
 node/343450051,viewpoint,מצפה דדו,33.274864,35.574131,,https://upload.wikimedia.org/wikipedia/commons/f/f6/Israel_Hiking_Map_מצפה_דדו.jpeg,Q132133428
+node/6190696585,viewpoint,מצפה דוכיפת,31.571625,35.305111,,https://upload.wikimedia.org/wikipedia/commons/0/0f/Israel_Hiking_Map_מצפה_דוכיפת.jpeg,
 node/10057800737,viewpoint,מצפה דור,30.849615,34.78878,"מצפה מרהיב שצופה אל עבר בקעת צין, ניתן לראות את נחל צין מתפתל בין השיפולים הנופלים מרמת עבדת. ביום טוב ניתן לראות מפה את הרי אדום הרחוקים",https://upload.wikimedia.org/wikipedia/commons/6/68/IHM_מצפה_דור.jpeg,
 node/10675731405,viewpoint,מצפה דור,32.487613,35.108877,,,
 node/12041212469,viewpoint,מצפה דני ויין,31.810422,35.079054,,,
@@ -1181,6 +1225,7 @@ node/2947586878,viewpoint,פינת רמי יפה,32.637028,35.114323,,https://up
 node/12629818901,viewpoint,פרגולה ותצפית,32.220625,34.912525,תצפית פסטורלית אל בית ברל והשדות,https://upload.wikimedia.org/wikipedia/commons/2/22/IHM_פרגולה_ותצפית.jpeg,
 node/11804060474,viewpoint,פרגולת זיכרון,32.247135,34.910084,תצפית ופרגולה לזכר סרן איליי עדני שנפל ב-7.10.,https://upload.wikimedia.org/wikipedia/commons/4/4c/IHM_פרגולת_זיכרון_1.jpeg,
 node/13049679202,viewpoint,פשוט מקום,31.731502,35.110568,"נקודת תצפית על הרי ירושלים בפארק בגין, שהונגשה לקהל המטיילים. עיגול בטון דקורטיבי מעוטר בציטוטים של הוגי דעות, המשמש למנוחה, ליוגה ולהשראה בטבע","https://upload.wikimedia.org/wikipedia/commons/6/65/IHM_""פשוט_מקום""_-_באדיבות_קק""ל.jpeg",
+node/4336560489,viewpoint,צומת הטנק,32.43092,35.266769,,,
 node/12362078801,viewpoint,צוק שלו,29.530136,34.891755,,"https://upload.wikimedia.org/wikipedia/commons/2/23/IHM_מצלעות_""להב_הסכין"".jpeg",
 node/278478717,viewpoint,צוק תמרור,31.179468,35.316372,,https://upload.wikimedia.org/wikipedia/commons/6/60/IHM_צוק_תמרור.jpeg,Q105426533
 node/2175394681,viewpoint,צוקי גשרון,29.544483,34.886707,צוקים תלולים מעל נחל גשרון. התמונה: קער רחבעם. מבט מזרחה מנקודת התצפית.,https://upload.wikimedia.org/wikipedia/commons/0/05/IHM_צוקי_גשרון.jpeg,Q11773756
@@ -1197,6 +1242,7 @@ node/1042520884,viewpoint,ראש מעלה לוץ,30.464381,34.660827,תצפית 
 node/12197228903,viewpoint,ראש מעלה נמר,31.360117,35.302761,תצפית לנחל צאלים ולים המלח,https://upload.wikimedia.org/wikipedia/commons/e/e1/IHM_ראש_מעלה_נמר.jpeg,
 node/703387708,viewpoint,ראש מעלה עלי,30.945846,35.159337,תצפית למכתש הקטן,https://upload.wikimedia.org/wikipedia/commons/5/58/Israel_Hiking_Map_ראש_מעלה_עלי.jpeg,
 node/5336542665,viewpoint,ראש מעלה שחרות,29.918276,35.007442,,https://upload.wikimedia.org/wikipedia/commons/3/38/Israel_Hiking_Map_ראש_מעלה_שחרות.jpeg,
+node/13395133801,viewpoint,רוני כמוני,31.644747,35.27054,מאחזון,,
 node/10090524317,viewpoint,רחבת מאורו אוסטרליץ,31.337981,35.032978,רחבה עם רשימות של תורמים לקק״ל. יש תצפית ליער שחלקה מוסתרת בעצים.,https://upload.wikimedia.org/wikipedia/commons/e/ea/IHM_רחבת_מאורו_אוסטרליץ.jpeg,
 node/7056388960,viewpoint,"רחבת תצפית ""תקוותו של גי""",31.771458,35.224232,,,
 node/808385861,viewpoint,רמי בנצבי,32.522479,35.400756,תצפית מרשימה על עמק יזרעאל. במקום ספסל עץ.,https://upload.wikimedia.org/wikipedia/commons/0/0b/Israel_Hiking_Map_רמי_בנצבי.jpeg,
@@ -1245,6 +1291,7 @@ node/520410438,viewpoint,תצפית האלה האטלנטית,33.247636,35.65111
 node/8493382917,viewpoint,תצפית האלון הגדול,32.886618,35.505698,,https://upload.wikimedia.org/wikipedia/commons/e/ea/IHM_תצפית_האלון_הגדול.jpeg,
 node/13528818487,viewpoint,תצפית הגבורה,31.533858,34.580273,"פינת פויקה ע""ש סרן שלה כהן הי""ד",https://upload.wikimedia.org/wikipedia/commons/a/a4/Mapeak_תצפית_הגבורה.jpeg,
 node/12899629001,viewpoint,תצפית הגגות במרכז העיר העתיקה,31.776933,35.230797,,,
+node/9853084811,viewpoint,תצפית הדר,31.648102,35.265491,תצפית נוף מלאת הוד והדר במדבר יהודה על הציר שמוביל מההרודיון לים המלח. סביב הגבעה חצובות מספר מערות אחת מהן גדולה ונראה ששימשה כמערת התבודדות לנזירים.,,
 node/4119166194,viewpoint,תצפית החרוב הגדול,33.013022,35.198068,"תצפית הממוקמת באמצע גובה הגבעה, ליד עץ חרוב עתיק. המקום מתאים לעצירה אחרי העליה.",https://upload.wikimedia.org/wikipedia/commons/f/f1/Israel_Hiking_Map_תצפית_החרוב_הגדול.jpeg,
 node/11486250370,viewpoint,תצפית הטלוויזיה,32.126264,34.785275,,https://upload.wikimedia.org/wikipedia/commons/1/10/IHM_viewpoint_83.jpeg,
 node/3913452483,viewpoint,תצפית הים,31.937634,34.708887,,https://upload.wikimedia.org/wikipedia/commons/4/41/IHM_Sea_Lookout.jpeg,
@@ -1280,6 +1327,7 @@ node/5569880647,viewpoint,תצפית לבקעת קדש ברנע,30.521286,34.531
 node/13739429401,viewpoint,תצפית לברכות הבניאס,33.248145,35.695846,"על השביל בין קלעת נמרוד לבניאס, תצפית לבריכות",https://upload.wikimedia.org/wikipedia/commons/f/fb/Mapeak_תצפית_לברכות_הבניאס.jpeg,
 node/7579834486,viewpoint,תצפית לחרמון,33.121502,35.7945,תצפית לחרמון בין הר אביטל להר בנטל,https://i.imgur.com/YcSfwj7.jpg,
 node/11000967775,viewpoint,תצפית למאגר,32.565733,35.069085,,https://upload.wikimedia.org/wikipedia/commons/1/12/IHM_תצפית_למאגר_2.jpeg,
+node/5902467696,viewpoint,תצפית למדבר,31.646385,35.261391,"תושבים בנו פרגולה בראש ההר, מעולה להכנת קפה וצפיה בנוף המדברי. הפרגולה נהרסה על ידי המנהל האזרחי של סמוטריץ הזבל.",https://upload.wikimedia.org/wikipedia/commons/1/18/Israel_Hiking_Map_סוכה_בראש_הר_עם_נוף_למדבר.jpeg,
 node/8327623117,viewpoint,תצפית לעמק הנעלם,29.663213,34.932942,,https://upload.wikimedia.org/wikipedia/commons/1/18/IHM_נקודת_תצפית_על_עמק_הנעלם.jpeg,
 node/7788437385,viewpoint,תצפית לשון המלך,32.648837,35.46521,"תצפית מרשימה מאוד על נחל תבור, רמת סירין ורמת יששכר. באביב יש פריחה מדהימה עם מרבדים שלמים של תורמוס ההרים. התצפית נבנתה לזכר אורן ליפשיץ ז""ל, בן קיבוץ גזית שנפל במלחמת לבנון השנייה.","https://upload.wikimedia.org/wikipedia/commons/5/53/IHM_תצפית_לשון_המלך_ע""ש_אורן_ליפשיץ.jpeg",
 node/10676131907,viewpoint,תצפית מאגר איילון,31.867704,34.955164,,https://upload.wikimedia.org/wikipedia/commons/a/ac/IHM_תצפית_מאגר_איילון.jpeg,
@@ -1317,8 +1365,8 @@ node/3110075156,viewpoint,תצפית נשרים,30.618131,34.84785,,,
 node/5942989086,viewpoint,תצפית סופפו,31.506871,34.55247,"תצפית ע""ש סופפו (סעדיה אלקיים)",,
 node/10311664334,viewpoint,תצפית סיפון נחל עמוד,32.887177,35.504945,,,
 node/10795103558,viewpoint,תצפית סיפור ההעתקים,30.612822,34.880314,,,
-node/13722393901,viewpoint,תצפית עין בוקק,31.201389,35.348944,,https://upload.wikimedia.org/wikipedia/commons/0/04/Mapeak_Ein_Bokek_Lookout.jpeg,
 node/5494983622,viewpoint,תצפית עין בוקק,31.207296,35.350571,תצפית על ים המלח,https://upload.wikimedia.org/wikipedia/commons/b/b5/IHM_תצפית_עין_בוקק.jpeg,
+node/13722393901,viewpoint,תצפית עין בוקק,31.201389,35.348944,,https://upload.wikimedia.org/wikipedia/commons/0/04/Mapeak_Ein_Bokek_Lookout.jpeg,
 node/1410296787,viewpoint,תצפית על המונפור,33.047867,35.222267,,,
 node/9717098175,viewpoint,תצפית על המפלים,33.276264,35.583122,,,
 node/2010843256,viewpoint,תצפית על העיר העתיקה של נצרת,32.706594,35.294914,,,

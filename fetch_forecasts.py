@@ -5,6 +5,9 @@ and Open-Meteo is asked once per cell. Source: Open-Meteo (free, non-commercial)
 Used by pipeline.py.
 """
 
+import json
+from pathlib import Path
+
 import pandas as pd
 import requests
 
@@ -28,27 +31,33 @@ BATCH_SIZE = 100
 FIRST_HOUR = 7
 LAST_HOUR = 17
 
-# Broad regions by latitude, north to south: (southern edge, name).
-# A rough split for "best spots in my area"; the website can sort by real distance later.
-REGIONS = [
-    (32.6, "צפון"),
-    (31.6, "מרכז"),
-    (30.6, "דרום"),
-    (-90.0, "אילת והערבה"),
-]
+# Eleven regions with hand-drawn borders (data/regions.json), for "best spots in my area".
+REGIONS = json.loads((Path(__file__).parent / "data" / "regions.json").read_text(encoding="utf-8"))
 
 
-def region_of(lat: float) -> str:
-    for southern_edge, name in REGIONS:
-        if lat >= southern_edge:
-            return name
-    return REGIONS[-1][1]
+def inside(lon: float, lat: float, shape: list[list[float]]) -> bool:
+    """Is the point inside the polygon? Ray casting: draw a line from the point to the east
+    and count how many polygon edges it crosses. An odd count means inside."""
+    crossings = 0
+    for (x1, y1), (x2, y2) in zip(shape, shape[1:] + shape[:1]):
+        if (y1 > lat) != (y2 > lat):  # the edge spans the point's latitude
+            x_at_lat = x1 + (lat - y1) * (x2 - x1) / (y2 - y1)
+            if x_at_lat > lon:
+                crossings += 1
+    return crossings % 2 == 1
+
+
+def region_of(lat: float, lon: float) -> str:
+    for region in REGIONS["check_order"]:
+        if inside(lon, lat, region["shape"]):
+            return region["name"]
+    raise ValueError(f"No region contains {lat}, {lon}: extend data/regions.json")
 
 
 def assign_cells(spots: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Give every spot a region and a cell id; return the spots and one centre point per cell."""
     spots = spots.copy()
-    spots["region"] = spots["lat"].map(region_of)
+    spots["region"] = [region_of(lat, lon) for lat, lon in zip(spots["lat"], spots["lon"])]
     spots["cell"] = (
         (spots["lat"] / CELL_DEGREES).round().astype(int).astype(str)
         + "_"
