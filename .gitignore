@@ -1,0 +1,3 @@
+# Python virtual environment (recreate with: py -m venv .venv, then pip install -r requirements.txt)
+.venv/
+__pycache__/
