@@ -100,18 +100,19 @@ def fetch_cell_forecasts(cells: pd.DataFrame) -> pd.DataFrame:
 
 def score_hours(spots: pd.DataFrame, forecasts: pd.DataFrame) -> pd.DataFrame:
     """Coffee score and comfort for every spot and coming coffee hour."""
-    rows = spots[["osm_id", "cell"]].merge(forecasts, on="cell")
+    spots = spots.assign(shaded=spots["shade"].notna())
+    rows = spots[["osm_id", "cell", "shaded"]].merge(forecasts, on="cell")
     # Keep only hours worth going out for: daylight, and not already past.
     now = pd.Timestamp.now(tz="Asia/Jerusalem").tz_localize(None).floor("h")
     rows = rows[rows["time"].dt.hour.between(FIRST_HOUR, LAST_HOUR) & (rows["time"] >= now)]
     weather = list(
         zip(rows["time"], rows["temperature_c"], rows["wind_kmh"], rows["rain_chance_pct"], rows["cloud_cover_pct"])
     )
+    shaded = rows["shaded"].tolist()
     rows = rows[["osm_id", "time"]].copy()
     rows["score"] = [
-        # OpenStreetMap does not say whether a spot is shaded; assume open for now.
-        coffee_score(time, temp, wind, rain, cloud, shaded=False)
-        for time, temp, wind, rain, cloud in weather
+        coffee_score(time, temp, wind, rain, cloud, shade)
+        for (time, temp, wind, rain, cloud), shade in zip(weather, shaded)
     ]
     rows["comfort"] = [weather_comfort(time, temp, wind, cloud) for time, temp, wind, _, cloud in weather]
     return rows

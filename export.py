@@ -85,27 +85,32 @@ def ranking(connection, generated_at: str) -> dict:
 
 
 def hourly(connection, generated_at: str) -> dict:
-    # Every spot in a cell has the same weather and score, so take one spot per cell.
+    # Spots in a cell share the weather, and the score depends only on the weather and on
+    # shade. So one series per cell for open spots, and one more ("<cell>s") for shaded ones.
     rows = pd.read_sql(
         """
-        SELECT f.cell, f.time, f.temperature_c, f.wind_kmh, f.rain_chance_pct, f.cloud_cover_pct, h.score
+        SELECT f.cell || CASE WHEN one.shaded THEN 's' ELSE '' END AS series,
+               one.shaded, f.time, f.temperature_c, f.wind_kmh, f.rain_chance_pct, f.cloud_cover_pct, h.score
         FROM forecasts AS f
-        JOIN (SELECT cell, MIN(osm_id) AS osm_id FROM spots GROUP BY cell) AS one USING (cell)
+        JOIN (SELECT cell, shade IS NOT NULL AS shaded, MIN(osm_id) AS osm_id
+              FROM spots GROUP BY cell, shaded) AS one USING (cell)
         JOIN hourly_scores AS h ON h.osm_id = one.osm_id AND h.time = f.time
-        ORDER BY f.cell, f.time
+        ORDER BY series, f.time
         """,
         connection,
     )
     # Why each hour got its score, as a short code the website turns into words (score.py).
     rows["why"] = [
-        score_reasons(pd.Timestamp(time), temp, wind, cloud, shaded=False)
-        for time, temp, wind, cloud in zip(rows["time"], rows["temperature_c"], rows["wind_kmh"], rows["cloud_cover_pct"])
+        score_reasons(pd.Timestamp(time), temp, wind, cloud, bool(shaded))
+        for time, temp, wind, cloud, shaded in zip(
+            rows["time"], rows["temperature_c"], rows["wind_kmh"], rows["cloud_cover_pct"], rows["shaded"]
+        )
     ]
     columns = ["time", "temperature_c", "wind_kmh", "rain_chance_pct", "cloud_cover_pct", "score", "why"]
     return {
         "generated_at": generated_at,
         "columns": columns,
-        "cells": {cell: group[columns].values.tolist() for cell, group in rows.groupby("cell")},
+        "cells": {series: group[columns].values.tolist() for series, group in rows.groupby("series")},
     }
 
 

@@ -21,7 +21,10 @@ CREATE TABLE IF NOT EXISTS spots (
     lon         REAL NOT NULL,
     description TEXT,
     image_url   TEXT,
-    wikidata    TEXT
+    wikidata    TEXT,
+    -- Why the spot counts as shaded (forest, forest_edge, tree, shelter, description),
+    -- or NULL when nothing suggests shade. Inferred by fetch_spots.py.
+    shade       TEXT
 );
 
 -- Hourly weather per cell, for the coming days only. A newer forecast for the same hour
