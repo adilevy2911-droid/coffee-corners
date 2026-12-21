@@ -98,3 +98,4 @@ a { color: var(--accent); }
   .panel { grid-row: 2; border-inline-end: 0; border-top: 1px solid var(--line); }
   .card { width: 230px; }
 }
+.card .why .missed { color: var(--muted); }

@@ -126,41 +126,71 @@ function cardHtml(row) {
 }
 
 // ---------- why an hour got its score ----------
-// score.py sends one letter per seasonal bonus check: upper case passed (+points), lower case missed.
+// score.py sends a short code: one letter per seasonal bonus check (upper case passed,
+// lower case missed), then each discomfort after a minus. For example "SCwM-G".
 
 let openHours = []; // the hourly rows of the card that is open
 
-function explainCheck(letter, temp, wind, cloud) {
+const BASE = 6;
+const BONUS_POINTS = { T: 2, L: 2 }; // spring and autumn checks; every other check is worth 1
+const PENALTY_POINTS = { X: 4, G: 2, K: 2, H: 2 };
+const WIND_CHECKS = "CBL"; // missed only because of the wind: the wind penalty already says so
+
+// Each bonus by name, with the value that decided it. Shown as "+1 <name>" when earned
+// and under "בלי בונוס על" when not, so a missed bonus never reads like a reward.
+function bonusName(letter, temp, wind, cloud) {
   const t = Math.round(temp), w = Math.round(wind), c = Math.round(cloud);
-  const texts = {
+  return {
     // winter
-    S: [`שמש (עננות ${c}%)`, `מעונן (${c}%)`],
-    C: [`רוח חלשה (${w} קמ"ש)`, `רוח ${w} קמ"ש, חזקה לחורף`],
-    W: ["בשעות החמות (11–15)", "מחוץ לשעות החמות (11–15)"],
+    S: `שמש (עננות ${c}%)`,
+    C: `רוח חלשה (${w} קמ"ש)`,
+    W: "השעות החמות של היום (11–15)",
+    M: `טמפרטורה נעימה (${t}°)`,
     // summer
-    D: ["בצל", "בלי צל"],
-    B: [`בריזה (${w} קמ"ש)`, w < 10 ? `אין בריזה (${w} קמ"ש)` : `רוח חזקה (${w} קמ"ש)`],
-    O: ["מחוץ לשעות החום", "בשעות החום (11–16)"],
+    D: "צל",
+    B: `בריזה (${w} קמ"ש)`,
+    O: "שעה מחוץ לחום הצהריים (לפני 11 או מ-16)",
+    F: `לא חם מדי (${t}°)`,
     // spring and autumn
-    T: [`טמפרטורה נעימה (${t}°)`, `${t}°, מחוץ ל-15–26°`],
-    L: [`רוח חלשה (${w} קמ"ש)`, `רוח ${w} קמ"ש`],
-  };
-  const [passed, missed] = texts[letter.toUpperCase()] || ["", ""];
-  return letter === letter.toUpperCase() ? passed : missed;
+    T: `טמפרטורה נעימה (${t}°)`,
+    L: `רוח חלשה (${w} קמ"ש)`,
+  }[letter.toUpperCase()];
+}
+
+function explainPenalty(letter, temp, wind) {
+  const t = Math.round(temp), w = Math.round(wind);
+  return {
+    X: `רוח סוערת (${w} קמ"ש)`,
+    G: `רוח חזקה (${w} קמ"ש)`,
+    K: `קר (${t}°)`,
+    H: `חם מאוד (${t}°)`,
+  }[letter];
 }
 
 function explainHour([time, temp, wind, rain, cloud, score, why]) {
-  const points = /[TL]/i.test(why) ? 1.5 : 1; // spring and autumn checks are worth 1.5
-  const parts = ["7 בסיס"];
-  for (const letter of why) {
-    const passed = letter === letter.toUpperCase();
-    parts.push(`${passed ? "+" + points : "+0"} ${explainCheck(letter, temp, wind, cloud)}`);
+  const [checks, ...minus] = why.split("-");
+  const windy = minus.some((letter) => letter === "G" || letter === "X");
+  const parts = [`${BASE} בסיס`];
+  const missed = [];
+  for (const letter of checks) {
+    const upper = letter.toUpperCase();
+    if (letter === upper) {
+      parts.push(`+${BONUS_POINTS[upper] || 1} ${bonusName(letter, temp, wind, cloud)}`);
+      continue;
+    }
+    // A missed bonus that a discomfort below already explains is left out.
+    if (windy && WIND_CHECKS.includes(upper)) continue;
+    if (upper === "M" && minus.includes("K")) continue;
+    if (upper === "F" && minus.includes("H")) continue;
+    missed.push(bonusName(letter, temp, wind, cloud));
   }
+  for (const letter of minus) parts.push(`−${PENALTY_POINTS[letter]} ${explainPenalty(letter, temp, wind)}`);
   let text = `<b>${time.slice(11, 16)} · ציון ${score}</b>: ${parts.join(" · ")}`;
   if (rain > 20) {
     const kept = Math.round(100 - ((rain - 20) / 80) * 100);
     text += ` · סיכוי לגשם ${Math.round(rain)}%, ולכן נשאר ${kept}% מהציון`;
   }
+  if (missed.length) text += `<br><span class="missed">בלי בונוס על: ${missed.join(" · ")}</span>`;
   return text;
 }
 

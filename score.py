@@ -5,15 +5,16 @@ can score 10 even though a spring morning is "objectively" nicer, because users
 want to know where to go given the season they are in.
 
 How it works:
-  1. A dry hour starts from a base of 7 points.
-  2. Seasonal bonuses add up to 3 more points (what makes coffee outside
+  1. A dry hour starts from a base of 6 points.
+  2. Seasonal bonuses add up to 4 more points (what makes coffee outside
      pleasant is different in summer and in winter).
-  3. Rain scales the whole score down.
+  3. Discomforts take points off in any season: strong wind, cold, heat.
+  4. Rain scales the whole score down.
 """
 
 from datetime import datetime
 
-DRY_BASE = 7.0
+DRY_BASE = 6.0
 
 # Seasons in Israel, by month.
 SUMMER_MONTHS = {6, 7, 8, 9}
@@ -22,6 +23,13 @@ WINTER_MONTHS = {12, 1, 2}
 # Rain chance up to this counts as dry; above it the score shrinks linearly
 # until 100% rain, which gives 0.
 DRY_RAIN_PCT = 20
+
+# Discomforts, in any season.
+WINDY_KMH = 20  # papers fly, a camping stove struggles
+STORMY_KMH = 30  # hard to sit at all
+HOT_C = 32
+COLD_C = 10
+WINTER_COLD_C = 8  # in winter people dress for it, so "cold" starts lower
 
 
 def season_of(when: datetime) -> str:
@@ -38,41 +46,56 @@ def bonus_checks(
     """The season's bonus checks: (letter, points, passed) for each.
 
     The letter names the check, so the website can explain a score:
-      summer:     D shade, B breeze (10-30 km/h), O outside the hot hours (before 11, from 16)
-      winter:     S sun (cloud under 50%, not shaded), C calm (wind under 15), W warm hours (11-15)
-      transition: T mild (15-26 C), L light wind (under 20)
+      summer:     D shade, B breeze (10-20 km/h), O outside the hot hours (before 11, from 16),
+                  F not too hot (30 C or less)
+      winter:     S sun (cloud under 50%, not shaded), C calm (wind under 15), W warm hours (11-15),
+                  M mild (14 C or more)
+      transition: T mild (15-26 C), L light wind (under 15)
     """
     if season == "summer":
-        # Escape the heat: shade, a cooling breeze, and the hours outside midday.
+        # Escape the heat: shade, a cooling breeze, the hours outside midday, a cooler day.
         return [
             ("D", 1, shaded),
-            ("B", 1, 10 <= wind_kmh <= 30),
+            ("B", 1, 10 <= wind_kmh < WINDY_KMH),
             ("O", 1, hour < 11 or hour >= 16),
+            ("F", 1, temp_c <= 30),
         ]
     if season == "winter":
-        # Catch the warmth: sun on you, little wind, and the warmest hours.
+        # Catch the warmth: sun on you, little wind, the warmest hours, a mild day.
         return [
             ("S", 1, cloud_cover_pct < 50 and not shaded),
             ("C", 1, wind_kmh < 15),
             ("W", 1, 11 <= hour < 15),
+            ("M", 1, temp_c >= 14),
         ]
     # Spring and autumn: mild temperature and a calm day are enough.
-    return [("T", 1.5, 15 <= temp_c <= 26), ("L", 1.5, wind_kmh < 20)]
+    return [("T", 2, 15 <= temp_c <= 26), ("L", 2, wind_kmh < 15)]
 
 
-def seasonal_bonus(
-    season: str, hour: int, temp_c: float, wind_kmh: float, cloud_cover_pct: float, shaded: bool
-) -> float:
-    """Up to 3 points for what makes coffee outside pleasant in this season."""
-    checks = bonus_checks(season, hour, temp_c, wind_kmh, cloud_cover_pct, shaded)
-    return sum(points for _, points, passed in checks if passed)
+def penalties(season: str, temp_c: float, wind_kmh: float) -> list[tuple[str, float]]:
+    """Discomforts that take points off: (letter, points).
+      X stormy wind (30+ km/h) -4, G strong wind (20-29) -2, K cold -2, H hot (over 32 C) -2
+    """
+    found = []
+    if wind_kmh >= STORMY_KMH:
+        found.append(("X", 4))
+    elif wind_kmh >= WINDY_KMH:
+        found.append(("G", 2))
+    if temp_c < (WINTER_COLD_C if season == "winter" else COLD_C):
+        found.append(("K", 2))
+    if temp_c > HOT_C:
+        found.append(("H", 2))
+    return found
 
 
 def score_reasons(when: datetime, temp_c: float, wind_kmh: float, cloud_cover_pct: float, shaded: bool) -> str:
-    """The bonus checks as a short code: upper case passed, lower case missed. "SCw" in
-    winter means sunny and calm, but outside the warm hours."""
-    checks = bonus_checks(season_of(when), when.hour, temp_c, wind_kmh, cloud_cover_pct, shaded)
-    return "".join(letter if passed else letter.lower() for letter, _, passed in checks)
+    """Why an hour got its score, as a short code for the website. Bonus checks: upper case
+    passed, lower case missed. Then each discomfort after a minus. "SCwM-G" in winter means
+    sunny, calm, outside the warm hours, mild, and strong wind."""
+    season = season_of(when)
+    checks = bonus_checks(season, when.hour, temp_c, wind_kmh, cloud_cover_pct, shaded)
+    code = "".join(letter if passed else letter.lower() for letter, _, passed in checks)
+    return code + "".join("-" + letter for letter, _ in penalties(season, temp_c, wind_kmh))
 
 
 def dryness(rain_chance_pct: float) -> float:
@@ -91,8 +114,11 @@ def coffee_score(
     shaded: bool,
 ) -> float:
     """Return a score from 0 (stay home) to 10 (go now) for one hour at one spot."""
-    bonus = seasonal_bonus(season_of(when), when.hour, temp_c, wind_kmh, cloud_cover_pct, shaded)
-    score = (DRY_BASE + bonus) * dryness(rain_chance_pct)
+    season = season_of(when)
+    checks = bonus_checks(season, when.hour, temp_c, wind_kmh, cloud_cover_pct, shaded)
+    bonus = sum(points for _, points, passed in checks if passed)
+    penalty = sum(points for _, points in penalties(season, temp_c, wind_kmh))
+    score = max(DRY_BASE + bonus - penalty, 0) * dryness(rain_chance_pct)
     return round(min(score, 10.0), 1)
 
 
