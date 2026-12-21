@@ -39,6 +39,16 @@ def upsert(connection: sqlite3.Connection, table: str, rows: pd.DataFrame, key: 
     return len(rows)
 
 
+def remove_missing(connection: sqlite3.Connection, table: str, key: str, keep: list[str], children: list[str]) -> None:
+    """Delete rows of `table` whose key is not in `keep`, child rows first (foreign keys)."""
+    connection.execute("CREATE TEMP TABLE IF NOT EXISTS keep_keys (key TEXT PRIMARY KEY)")
+    connection.execute("DELETE FROM keep_keys")
+    connection.executemany("INSERT INTO keep_keys VALUES (?)", [(k,) for k in keep])
+    for child in children:
+        connection.execute(f"DELETE FROM {child} WHERE {key} NOT IN (SELECT key FROM keep_keys)")
+    connection.execute(f"DELETE FROM {table} WHERE {key} NOT IN (SELECT key FROM keep_keys)")
+
+
 def save(connection: sqlite3.Connection, cells, spots, forecasts, scores, now: str) -> dict[str, int]:
     """Write one pipeline run. All four tables are saved together or not at all.
 
@@ -48,6 +58,9 @@ def save(connection: sqlite3.Connection, cells, spots, forecasts, scores, now: s
     with connection:  # one transaction: if anything fails, nothing is saved
         for table in ["hourly_scores", "forecasts"]:
             connection.execute(f"DELETE FROM {table} WHERE time < ?", (now,))
+        # Spots and cells that are no longer in the list go, with the rows that point at them.
+        remove_missing(connection, "spots", "osm_id", list(spots["osm_id"]), children=["hourly_scores"])
+        remove_missing(connection, "cells", "cell", list(cells["cell"]), children=["forecasts"])
         return {
             "cells": upsert(connection, "cells", cells, ["cell"]),
             "spots": upsert(connection, "spots", spots, ["osm_id"]),

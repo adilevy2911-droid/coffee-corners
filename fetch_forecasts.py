@@ -11,7 +11,8 @@ import requests
 from score import coffee_score, weather_comfort
 
 OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast"
-FORECAST_DAYS = 3
+# A week ahead, so the coming weekend is always covered. Days 4 to 7 are less certain.
+FORECAST_DAYS = 7
 # Open-Meteo's names for the hourly values, and our names for them.
 HOURLY = {
     "temperature_2m": "temperature_c",
