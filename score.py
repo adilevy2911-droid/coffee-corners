@@ -76,6 +76,28 @@ def coffee_score(
     return round(min(score, 10.0), 1)
 
 
+def weather_comfort(when: datetime, temp_c: float, wind_kmh: float, cloud_cover_pct: float) -> float:
+    """0 to 1: how close the weather is to this season's ideal.
+
+    Not part of the coffee score. Used only to order spots that share the same
+    score, so that among many 10s the nicest weather comes first.
+    """
+
+    def closeness(value: float, ideal: float, spread: float) -> float:
+        return max(0.0, 1 - abs(value - ideal) / spread)
+
+    season = season_of(when)
+    if season == "summer":
+        # Cooler is better, and a real breeze beats still air.
+        parts = [closeness(temp_c, 24, 12), closeness(wind_kmh, 18, 18)]
+    elif season == "winter":
+        # Warmer is better, calm is better, and sunshine is better.
+        parts = [closeness(temp_c, 22, 12), closeness(wind_kmh, 0, 25), 1 - cloud_cover_pct / 100]
+    else:
+        parts = [closeness(temp_c, 21, 10), closeness(wind_kmh, 5, 25)]
+    return round(sum(parts) / len(parts), 3)
+
+
 if __name__ == "__main__":
     # (description, when, temp C, wind km/h, rain %, cloud cover %, shaded spot)
     samples = [
