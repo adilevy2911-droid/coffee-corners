@@ -18,7 +18,7 @@ import db
 from fetch_forecasts import assign_cells, fetch_cell_forecasts, score_hours
 
 SPOTS_CSV = Path(__file__).parent / "data" / "spots.csv"
-SPOT_COLUMNS = ["osm_id", "kind", "name", "region", "cell", "lat", "lon", "description", "image_url", "wikidata"]
+SPOT_COLUMNS = ["osm_id", "kind", "name", "region", "cell", "lat", "lon", "description", "image_url", "wikidata", "shade"]
 
 
 def as_text_time(frame: pd.DataFrame) -> pd.DataFrame:

@@ -44,7 +44,11 @@ jobs:
           cache: pip
 
       - name: Install packages
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt pytest
+
+      # If a test fails, the run stops here and the site keeps its last good version.
+      - name: Run the tests
+        run: python -m pytest -q
 
       - name: Download forecast, score and save to the database
         run: python pipeline.py

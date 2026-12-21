@@ -96,12 +96,15 @@ function drawMarkers() {
 
 function cardHtml(row) {
   const { spot } = row;
-  const hours = (state.hourly.cells[spot.cell] || []).filter(([time]) => time.startsWith(state.day));
+  // Shaded spots have their own hourly series ("<cell>s"): shade changes the score.
+  const series = spot.cell + (spot.shade ? "s" : "");
+  const hours = (state.hourly.cells[series] || []).filter(([time]) => time.startsWith(state.day));
   const best = hours.find(([time]) => Number(time.slice(11, 13)) === row.hour);
   const weather = best
     ? `${Math.round(best[1])}° · רוח ${Math.round(best[2])} קמ"ש · גשם ${Math.round(best[3])}% · עננות ${Math.round(best[4])}%`
     : "";
   openHours = hours;
+  openShade = spot.shade || null;
   const bars = hours.map(([time, , , , , score], i) =>
     `<div data-hour="${i}" tabindex="0"><span style="height:${Math.max(score, 0.5) * 10}%;background:${scoreColor(score)}"></span><small>${Number(time.slice(11, 13))}</small></div>`
   ).join("");
@@ -112,7 +115,7 @@ function cardHtml(row) {
   return `<div class="card">
     ${photo}
     <h3>${esc(spot.name)}</h3>
-    <p class="sub">${KIND_LABEL[spot.kind] || ""} · ${esc(spot.region)}${state.here ? ` · ${distanceKm(state.here, [spot.lat, spot.lon]).toFixed(0)} ק"מ ממך` : ""}</p>
+    <p class="sub">${KIND_LABEL[spot.kind] || ""} · ${esc(spot.region)}${spot.shade ? ` · ${SHADE_LABEL[spot.shade]}` : ""}${state.here ? ` · ${distanceKm(state.here, [spot.lat, spot.lon]).toFixed(0)} ק"מ ממך` : ""}</p>
     <div class="best">${scoreBadge(row.score)} השעה הכי טובה ${whenLabel(state.day)}: ${String(row.hour).padStart(2, "0")}:00</div>
     <p class="weather">${weather}</p>
     ${bars ? `<div class="hours" aria-label="ציון לפי שעה">${bars}</div>
@@ -130,6 +133,16 @@ function cardHtml(row) {
 // lower case missed), then each discomfort after a minus. For example "SCwM-G".
 
 let openHours = []; // the hourly rows of the card that is open
+let openShade = null; // and why that spot counts as shaded, if it does
+
+// Why a spot counts as shaded (fetch_spots.py infers it from OpenStreetMap).
+const SHADE_LABEL = {
+  forest: "מוצל: בתוך יער",
+  forest_edge: "מוצל: בשולי יער",
+  tree: "מוצל: ליד עץ",
+  shelter: "מוצל: יש סככה",
+  description: "מוצל, לפי התיאור",
+};
 
 const BASE = 6;
 const BONUS_POINTS = { T: 2, L: 2 }; // spring and autumn checks; every other check is worth 1
@@ -142,12 +155,12 @@ function bonusName(letter, temp, wind, cloud) {
   const t = Math.round(temp), w = Math.round(wind), c = Math.round(cloud);
   return {
     // winter
-    S: `שמש (עננות ${c}%)`,
+    S: openShade ? "שמש (הפינה מוצלת)" : `שמש (עננות ${c}%)`,
     C: `רוח חלשה (${w} קמ"ש)`,
     W: "השעות החמות של היום (11–15)",
     M: `טמפרטורה נעימה (${t}°)`,
     // summer
-    D: "צל",
+    D: openShade ? `צל (${SHADE_LABEL[openShade].replace(/^מוצל[:,]\s*/, "")})` : "צל",
     B: `בריזה (${w} קמ"ש)`,
     O: "שעה מחוץ לחום הצהריים (לפני 11 או מ-16)",
     F: `לא חם מדי (${t}°)`,
