@@ -4,6 +4,8 @@ __pycache__/
 
 # The database holds forecasts that change every run: never commit it.
 data/coffee.db
+# Website data: exported by export.py on every run and published by GitHub Actions.
+site/data/
 # Older CSV outputs of the forecast step, from before the database.
 data/forecast_scores.csv
 data/daily_ranking.csv

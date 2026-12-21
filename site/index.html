@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>פינת קפה</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.6; }
+    small { color: #666; }
+  </style>
+</head>
+<body>
+  <!-- Placeholder until the map (stage 7). It shows that the automatic update works. -->
+  <h1>פינת קפה</h1>
+  <p>המפה בבנייה. בינתיים, הנתונים מתעדכנים אוטומטית ארבע פעמים ביום.</p>
+  <p id="status">טוען...</p>
+  <p>
+    קובצי הנתונים:
+    <a href="data/spots.geojson">פינות</a> ·
+    <a href="data/ranking.json">דירוג יומי</a> ·
+    <a href="data/hourly.json">תחזית לפי שעה</a>
+  </p>
+  <p><small>נתוני מפה © OpenStreetMap contributors (ODbL). נתוני מזג אוויר: Open-Meteo.com (CC BY 4.0).</small></p>
+  <script>
+    fetch("data/ranking.json")
+      .then((response) => response.json())
+      .then((ranking) => {
+        const days = Object.keys(ranking.days);
+        document.getElementById("status").textContent =
+          `עודכן לאחרונה: ${ranking.generated_at} (שעון ישראל). תחזית ל-${days.length} ימים, ` +
+          `${ranking.days[days[0]].length} פינות.`;
+      })
+      .catch(() => {
+        document.getElementById("status").textContent = "הנתונים עוד לא זמינים.";
+      });
+  </script>
+</body>
+</html>

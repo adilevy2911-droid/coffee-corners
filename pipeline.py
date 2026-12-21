@@ -10,7 +10,6 @@ and hours that have already passed are deleted. The database keeps no history.
 """
 
 import sys
-from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
@@ -38,7 +37,8 @@ def run() -> None:
     scores = score_hours(spots, forecasts)
 
     forecasts = as_text_time(forecasts)
-    forecasts["fetched_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    # Israel time, also on GitHub's servers (which run on UTC).
+    forecasts["fetched_at"] = pd.Timestamp.now(tz="Asia/Jerusalem").strftime("%Y-%m-%d %H:%M:%S")
 
     connection = db.connect()
     before = db.row_counts(connection)
