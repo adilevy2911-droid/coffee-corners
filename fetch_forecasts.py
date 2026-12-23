@@ -6,6 +6,7 @@ Used by pipeline.py.
 """
 
 import json
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -27,6 +28,9 @@ HOURLY = {
 CELL_DEGREES = 0.1
 # Open-Meteo accepts many locations in one request; keep batches modest.
 BATCH_SIZE = 100
+# Open-Meteo sometimes times out for a moment: try a few times before giving up.
+ATTEMPTS = 3
+RETRY_SECONDS = 10
 # Coffee hours: from 07:00 to the 17:00 slot (sunset in winter is around 16:45).
 FIRST_HOUR = 7
 LAST_HOUR = 17
@@ -67,24 +71,41 @@ def assign_cells(spots: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     return spots, cells
 
 
+def get_with_retries(params: dict) -> requests.Response:
+    """Ask Open-Meteo, and try again after a timeout, a lost connection or a busy server.
+
+    Any other error (such as a mistake in our request) is raised at once: retrying won't fix it.
+    """
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            response = requests.get(OPEN_METEO_URL, params=params, timeout=60)
+            if response.status_code != 429 and response.status_code < 500:
+                response.raise_for_status()
+                return response
+            problem = f"status {response.status_code}"
+        except (requests.Timeout, requests.ConnectionError) as error:
+            problem = type(error).__name__
+        print(f"Open-Meteo attempt {attempt} of {ATTEMPTS} failed: {problem}")
+        if attempt < ATTEMPTS:
+            time.sleep(RETRY_SECONDS * attempt)
+    raise RuntimeError(f"Open-Meteo did not answer after {ATTEMPTS} attempts ({problem})")
+
+
 def fetch_cell_forecasts(cells: pd.DataFrame) -> pd.DataFrame:
     """One row per cell per hour: cell, time and the four weather columns."""
     frames = []
     for start in range(0, len(cells), BATCH_SIZE):
         batch = cells.iloc[start : start + BATCH_SIZE]
-        response = requests.get(
-            OPEN_METEO_URL,
-            params={
+        response = get_with_retries(
+            {
                 "latitude": ",".join(map(str, batch["lat"])),
                 "longitude": ",".join(map(str, batch["lon"])),
                 "hourly": ",".join(HOURLY),
                 "wind_speed_unit": "kmh",
                 "timezone": "Asia/Jerusalem",
                 "forecast_days": FORECAST_DAYS,
-            },
-            timeout=60,
+            }
         )
-        response.raise_for_status()
         results = response.json()
         # A single location comes back as one object, several as a list.
         if isinstance(results, dict):
