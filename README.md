@@ -1,5 +1,4 @@
-# Coffee Corners · פינת קפה
-
+# Coffee Corners
 **Where in Israel is it nicest to brew coffee outdoors, and when?**
 
 A map of 1,370 springs, viewpoints and picnic sites across Israel. Each spot gets an hourly
