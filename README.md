@@ -125,7 +125,7 @@ reaches the site.
 | `export.py` | Turns the database into JSON for the website |
 | `site/` | The map: plain HTML, CSS and JavaScript with Leaflet |
 | `.github/workflows/update-forecast.yml` | Tests, pipeline and deployment, four times a day |
-| `tests/` | pytest tests for the score, the regions and the shade rules |
+| `tests/` | pytest tests for the score, the regions, the shade rules and the forecast retries |
 
 ## Built with
 
